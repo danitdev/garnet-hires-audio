@@ -1,0 +1,1339 @@
+#!/system/bin/sh
+#
+# garnet_hires_mixer_temp_root_v3_3
+#
+# Temporary-root experiment for:
+#   Redmi Note 13 Pro 5G (garnet), HyperOS 3.0.304.0.WNRMIXM, Android 16
+#
+# Strict scope:
+#   Only the samplingRates attribute of these three MIXER mixPorts is changed:
+#     primary output
+#     raw
+#     deep_buffer
+#   from 48000 to 48000,96000,192000.
+#
+#   This script does NOT modify:
+#     - devicePorts (including Wired Headset)
+#     - routes
+#     - mixer_paths.xml
+#     - audio_effects.xml
+#     - vendor libraries or HAL binaries
+#     - boot images or partitions
+#
+# v4 safety merge (2026-12-09):
+#   The previous 48/96/192 kHz overlay was followed by repeated audioserver
+#   SIGABRT crashes:
+#     "Error frame size was 0 but must be greater than zero"
+#   The exact failing profile/rate is not yet identified from the tombstones.
+#   Therefore install is DISABLED by default. Use inspect/capture/verify first.
+#   Do not re-enable the overlay until the HAL and device-port capabilities are
+#   understood and a safe, single-change test has been designed.
+#
+# Safety model:
+#   - The vendor XML is never edited in place.
+#   - A patched copy can be bind-mounted over the vendor XML at runtime.
+#   - Reboot removes the bind mount.
+#   - install is the only mode that mounts or restarts audioserver.
+#   - install is gated behind two explicit opt-in environment variables.
+#   - install sets traps and removes the overlay on failure or interruption.
+#   - The original backup is never overwritten once it exists.
+#
+# Modes:
+#   inspect  read-only inspection
+#   capture  read-only diagnostics saved under /sdcard/GarnetAudioDiag_v3_3_*
+#   prepare  create/validate patched XML; no mount, no audio restart
+#   install  bind-mount patched XML and restart audioserver (DISABLED by default)
+#   verify   capture diagnostics and report PASS/NOT PASS/INCONCLUSIVE
+#   rollback remove the bind mount and restart audioserver
+#
+# Exit codes for verify:
+#   0  PASS
+#   10 NOT PASS
+#   11 INCONCLUSIVE
+#   1  error
+#
+
+CONFIG="${GARNET_CONFIG:-/vendor/etc/audio/sku_parrot_qssi/audio_policy_configuration.xml}"
+WORKDIR="${GARNET_WORKDIR:-/data/local/tmp/garnet_hires_mixer_v3_3}"
+MOUNTS_FILE="${GARNET_MOUNTS_FILE:-/proc/mounts}"
+
+ORIGINAL="$WORKDIR/audio_policy_configuration.original.xml"
+PATCHED="$WORKDIR/audio_policy_configuration.hires.xml"
+TMP_PATCH="$WORKDIR/audio_policy_configuration.hires.tmp.xml"
+MASK_ORIG="$WORKDIR/.mask.original.xml"
+MASK_PATCH="$WORKDIR/.mask.patched.xml"
+AWK_TOOL="$WORKDIR/policy_tool.awk"
+DUMP_AF="$WORKDIR/audio_flinger_after.txt"
+DUMP_AP="$WORKDIR/audio_policy_after.txt"
+SUMMARY="$WORKDIR/verify_summary.txt"
+MARKER="$WORKDIR/overlay_active"
+OLD_WORKDIR="/data/local/tmp/garnet_hires_mixer_v3"
+OLD_MARKER="$OLD_WORKDIR/overlay_active"
+DIAG_ROOT="${GARNET_DIAG_ROOT:-/sdcard}"
+CAPTURE_DIR=""
+
+RATE_LIST="48000,96000,192000"
+AWK_TOOL_VERSION="v3.3-20261209"
+
+log()  { echo "[garnet-hires-v3.3] $*"; }
+warn() { echo "[garnet-hires-v3.3] WARNING: $*" >&2; }
+die()  { echo "[garnet-hires-v3.3] ERROR: $*" >&2; exit 1; }
+
+usage() {
+    cat <<EOF
+Usage: sh $0 [inspect|capture|prepare|install|verify|rollback]
+
+  inspect   Read-only inspection of the current config and mount state.
+  capture   Read-only diagnostics saved under $DIAG_ROOT/GarnetAudioDiag_v3_3_*.
+  prepare   Create and validate the patched XML. No mount, no restart.
+  install   Bind-mount the patched XML and restart audioserver.
+            DISABLED by default after v4 found audioserver SIGABRT crashes.
+  verify    Capture diagnostics and check AudioFlinger MIXER output threads.
+  rollback  Remove the bind mount and restart audioserver.
+
+Examples:
+  su -c 'sh $0 inspect'
+  su -c 'sh $0 capture'
+  su -c 'sh $0 prepare'
+  su -c 'sh $0 verify'
+  su -c 'sh $0 rollback'
+
+Install override (only after reading v4's crash evidence):
+  GARNET_ALLOW_UNSAFE_INSTALL=1 GARNET_ACCEPT_AUDIO_CRASH_RISK=1 su -c 'sh $0 install'
+EOF
+}
+
+require_root() {
+    if [ "$(id -u 2>/dev/null)" != "0" ]; then
+        die "Root required. Run through su -c or an adb root shell."
+    fi
+}
+
+resolve_config() {
+    CONFIG_REAL="$(readlink -f "$CONFIG" 2>/dev/null)"
+    if [ -z "$CONFIG_REAL" ]; then
+        CONFIG_REAL="$CONFIG"
+        warn "Could not resolve the real path of $CONFIG; using it directly."
+    fi
+    MOUNT_TARGET="$CONFIG_REAL"
+}
+
+require_shared_namespace() {
+    self_ns="$(readlink /proc/self/ns/mnt 2>/dev/null)"
+    init_ns="$(readlink /proc/1/ns/mnt 2>/dev/null)"
+    if [ -z "$self_ns" ] || [ -z "$init_ns" ]; then
+        die "Cannot determine mount namespaces; refusing to mount or unmount."
+    fi
+    if [ "$self_ns" = "$init_ns" ]; then
+        return 0
+    fi
+    if [ "${GARNET_NS_ENTERED:-0}" = "1" ]; then
+        die "Still in a private mount namespace after nsenter; refusing to continue."
+    fi
+    if ! command -v nsenter >/dev/null 2>&1; then
+        die "Root shell is in a private mount namespace and nsenter is unavailable. No changes made."
+    fi
+    log "Entering PID 1's mount namespace..."
+    GARNET_NS_ENTERED=1 nsenter -t 1 -m /system/bin/sh "$0" "$MODE"
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+        exit 0
+    fi
+    die "nsenter re-execution failed (exit $rc). No changes made."
+}
+
+is_mounted() {
+    [ -r "$MOUNTS_FILE" ] || return 1
+    awk -v a="$CONFIG" -v b="$MOUNT_TARGET" '
+        $2 == a || $2 == b { found = 1 }
+        END { exit(found ? 0 : 1) }
+    ' "$MOUNTS_FILE"
+}
+
+mount_source() {
+    awk -v a="$CONFIG" -v b="$MOUNT_TARGET" '
+        $2 == a || $2 == b { print $1; exit }
+    ' "$MOUNTS_FILE" 2>/dev/null
+}
+
+remove_overlay_quiet() {
+    if is_mounted; then
+        umount "$MOUNT_TARGET" 2>/dev/null || {
+            warn "Normal unmount failed; trying lazy unmount..."
+            umount -l "$MOUNT_TARGET" 2>/dev/null || warn "Lazy unmount failed; reboot is required."
+        }
+    fi
+    if is_mounted; then
+        warn "Overlay is still mounted; reboot is required."
+    fi
+    rm -f "$MARKER"
+}
+
+ensure_awk_tool() {
+    mkdir -p "$WORKDIR" || return 1
+    if [ -f "$AWK_TOOL" ] && grep -q "AWK_TOOL_VERSION=$AWK_TOOL_VERSION" "$AWK_TOOL" 2>/dev/null; then
+        return 0
+    fi
+    rm -f "$AWK_TOOL"
+    cat > "$AWK_TOOL" <<'AWK_TOOL_EOF'
+# AWK_TOOL_VERSION=v3.3-20261209
+BEGIN {
+    RATE_LIST = rates
+    split("primary output,raw,deep_buffer", T, ",")
+    for (i in T) is_target[T[i]] = 1
+    errors = 0
+    in_target_mixport = 0
+    target_name = ""
+}
+{ L[NR] = $0 }
+END {
+    for (i = 1; i <= NR; i++) {
+        S = S L[i]
+        if (i < NR || final_nl == 1) S = S "\n"
+    }
+    n = length(S)
+    pos = 1
+    while (pos <= n) {
+        p = index(substr(S, pos), "<")
+        if (p == 0) {
+            emit(substr(S, pos))
+            break
+        }
+        p = pos + p - 1
+        emit(substr(S, pos, p - pos))
+
+        if (substr(S, p, 4) == "<!--") {
+            e = index(substr(S, p + 4), "-->")
+            if (e == 0) {
+                fail("unterminated XML comment")
+                emit(substr(S, p))
+                break
+            }
+            emit(substr(S, p, e + 6))
+            pos = p + e + 6
+            continue
+        }
+
+        if (substr(S, p, 9) == "<![CDATA[") {
+            e = index(substr(S, p + 9), "]]>")
+            if (e == 0) {
+                fail("unterminated CDATA section")
+                emit(substr(S, p))
+                break
+            }
+            emit(substr(S, p, e + 11))
+            pos = p + e + 11
+            continue
+        }
+
+        rel = find_tag_end(substr(S, p))
+        if (rel == 0) {
+            fail("unterminated XML tag")
+            emit(substr(S, p))
+            break
+        }
+        tag = substr(S, p, rel)
+        emit(process_tag(tag))
+        pos = p + rel
+    }
+
+    if (in_target_mixport) {
+        fail("unterminated mixPort block for " target_name)
+    }
+    for (nm in is_target) {
+        if (seen[nm] == 0) {
+            fail("target mixPort not found: " nm)
+        } else if (seen[nm] > 1) {
+            fail("target mixPort appears " seen[nm] " times: " nm)
+        }
+        if (mode == "patch" && seen[nm] == 1 && changed[nm] + already[nm] != 1) {
+            fail("target mixPort " nm " did not have exactly one samplingRates value changed")
+        }
+    }
+    if (errors > 0) {
+        exit 1
+    }
+    exit 0
+}
+
+function fail(msg) {
+    errors++
+    printf "ERROR: %s\n", msg > "/dev/stderr"
+}
+
+function emit(s) {
+    printf "%s", s
+}
+
+function find_tag_end(s,    i, n, c, q) {
+    n = length(s)
+    q = ""
+    for (i = 1; i <= n; i++) {
+        c = substr(s, i, 1)
+        if (q != "") {
+            if (c == q) {
+                q = ""
+            }
+        } else if (c == "\"" || c == "'") {
+            q = c
+        } else if (c == ">") {
+            return i
+        }
+    }
+    return 0
+}
+
+function tag_name(tag, closing,    i, n, c, nm) {
+    if (closing) {
+        i = 3
+    } else {
+        i = 2
+    }
+    n = length(tag)
+    nm = ""
+    while (i <= n) {
+        c = substr(tag, i, 1)
+        if (c == " " || c == "\t" || c == "\r" || c == "\n" || c == "/" || c == ">") {
+            break
+        }
+        nm = nm c
+        i++
+    }
+    return nm
+}
+
+function parse_attrs(tag, A, C, VS, VE,    i, n, c, an, q, vstart) {
+    parse_error = 0
+    n = length(tag)
+    i = 2
+    while (i <= n && substr(tag, i, 1) !~ /[ \t\r\n\/>]/) {
+        i++
+    }
+    while (i <= n) {
+        c = substr(tag, i, 1)
+        if (c == " " || c == "\t" || c == "\r" || c == "\n") {
+            i++
+            continue
+        }
+        if (c == "/" || c == ">") {
+            break
+        }
+        an = ""
+        while (i <= n) {
+            c = substr(tag, i, 1)
+            if (c ~ /[ \t\r\n=]/ || c == "/" || c == ">") {
+                break
+            }
+            an = an c
+            i++
+        }
+        if (an == "") {
+            parse_error = 1
+            return
+        }
+        while (i <= n && substr(tag, i, 1) ~ /[ \t\r\n]/) {
+            i++
+        }
+        if (substr(tag, i, 1) != "=") {
+            parse_error = 1
+            return
+        }
+        i++
+        while (i <= n && substr(tag, i, 1) ~ /[ \t\r\n]/) {
+            i++
+        }
+        q = substr(tag, i, 1)
+        if (q != "\"" && q != "'") {
+            parse_error = 1
+            return
+        }
+        i++
+        vstart = i
+        while (i <= n) {
+            c = substr(tag, i, 1)
+            if (c == q) {
+                break
+            }
+            i++
+        }
+        if (i > n) {
+            parse_error = 1
+            return
+        }
+        C[an]++
+        A[an] = substr(tag, vstart, i - vstart)
+        VS[an] = vstart
+        VE[an] = i - 1
+        i++
+    }
+}
+
+function normalize_rates(v,    s, i, n, c, out, lastspace) {
+    out = ""
+    lastspace = 0
+    n = length(v)
+    for (i = 1; i <= n; i++) {
+        c = substr(v, i, 1)
+        if (c == " " || c == "\t" || c == "\r" || c == "\n") {
+            lastspace = 1
+        } else {
+            if (lastspace && out != "") {
+                out = out ","
+            }
+            out = out c
+            lastspace = 0
+        }
+    }
+    return out
+}
+
+function process_rate(tag, A, C, VS, VE, nm,    v, nv) {
+    rate_count[nm]++
+    if (rate_count[nm] > 1) {
+        fail("mixPort " nm " has more than one samplingRates attribute")
+        return tag
+    }
+    v = A["samplingRates"]
+    nv = normalize_rates(v)
+    if (mode == "mask") {
+        return substr(tag, 1, VS["samplingRates"] - 1) "__MASK__" substr(tag, VE["samplingRates"] + 1)
+    }
+    if (mode == "validate") {
+        if (nv != RATE_LIST) {
+            fail("mixPort " nm " advertises samplingRates=\"" v "\", expected " RATE_LIST)
+        }
+        return tag
+    }
+    if (nv == "48000") {
+        changed[nm]++
+        return substr(tag, 1, VS["samplingRates"] - 1) RATE_LIST substr(tag, VE["samplingRates"] + 1)
+    } else if (nv == RATE_LIST) {
+        already[nm]++
+        return tag
+    } else {
+        fail("mixPort " nm " has unexpected samplingRates=\"" v "\"")
+        return tag
+    }
+}
+
+function finalize_target(    nm) {
+    nm = target_name
+    if (rate_count[nm] != 1) {
+        fail("mixPort " nm " has " rate_count[nm] " samplingRates attributes; expected exactly 1")
+    }
+    in_target_mixport = 0
+    target_name = ""
+}
+
+function process_tag(tag,    closing, name, selfclosing, A, C, VS, VE, nm) {
+    closing = (substr(tag, 1, 2) == "</")
+    name = tag_name(tag, closing)
+    if (name == "") {
+        fail("could not parse XML tag name")
+        return tag
+    }
+    if (closing) {
+        if (name == "mixPort" && in_target_mixport) {
+            finalize_target()
+        }
+        return tag
+    }
+    if (substr(tag, 2, 1) == "?" || substr(tag, 2, 1) == "!") {
+        return tag
+    }
+    selfclosing = (tag ~ /\/[ \t\r\n]*>$/)
+    split("", A)
+    split("", C)
+    split("", VS)
+    split("", VE)
+    parse_attrs(tag, A, C, VS, VE)
+    if (parse_error) {
+        fail("malformed attributes in <" name ">")
+        return tag
+    }
+    if (name == "mixPort") {
+        if (in_target_mixport) {
+            fail("nested mixPort tag")
+            return tag
+        }
+        nm = A["name"]
+        if (nm in is_target) {
+            in_target_mixport = 1
+            target_name = nm
+            seen[nm]++
+            if (C["samplingRates"] > 0) {
+                if (C["samplingRates"] > 1) {
+                    fail("multiple samplingRates attributes on mixPort " nm)
+                } else {
+                    tag = process_rate(tag, A, C, VS, VE, nm)
+                }
+            }
+            if (selfclosing) {
+                finalize_target()
+            }
+        }
+        return tag
+    }
+    if (in_target_mixport) {
+        if (name == "profile") {
+            if (C["samplingRates"] > 1) {
+                fail("multiple samplingRates attributes on a profile in mixPort " target_name)
+            } else if (C["samplingRates"] == 1) {
+                tag = process_rate(tag, A, C, VS, VE, target_name)
+            }
+        } else if (C["samplingRates"] > 0) {
+            fail("unexpected samplingRates on <" name "> inside mixPort " target_name)
+        }
+    }
+    return tag
+}
+AWK_TOOL_EOF
+}
+
+validate_target_rates() {
+    [ -f "$1" ] || return 1
+    ensure_awk_tool || return 1
+    awk -v mode=validate -v rates="$RATE_LIST" -v final_nl=1 -f "$AWK_TOOL" "$1" >/dev/null 2>&1
+}
+
+is_strict_overlay() {
+    [ -f "$ORIGINAL" ] || return 1
+    validate_target_rates "$CONFIG" || return 1
+    rm -f "$MASK_ORIG" "$MASK_PATCH"
+    if ! awk -v mode=mask -v rates="$RATE_LIST" -v final_nl=1 -f "$AWK_TOOL" "$ORIGINAL" > "$MASK_ORIG"; then
+        rm -f "$MASK_ORIG" "$MASK_PATCH"
+        return 1
+    fi
+    if ! awk -v mode=mask -v rates="$RATE_LIST" -v final_nl=1 -f "$AWK_TOOL" "$CONFIG" > "$MASK_PATCH"; then
+        rm -f "$MASK_ORIG" "$MASK_PATCH"
+        return 1
+    fi
+    if cmp -s "$MASK_ORIG" "$MASK_PATCH"; then
+        rc=0
+    else
+        rc=1
+    fi
+    rm -f "$MASK_ORIG" "$MASK_PATCH"
+    return "$rc"
+}
+
+is_known_overlay() {
+    is_mounted || return 1
+    src="$(mount_source)"
+    case "$src" in
+        /data/local/tmp/garnet_hires_mixer*)
+            return 0
+            ;;
+    esac
+    [ -f "$MARKER" ] || return 1
+    [ -f "$PATCHED" ] || return 1
+    cmp -s "$CONFIG" "$PATCHED"
+}
+
+backup_original() {
+    if [ -f "$ORIGINAL" ]; then
+        log "Using existing original backup: $ORIGINAL"
+        return 0
+    fi
+    cat "$CONFIG" > "$ORIGINAL" || die "Could not back up the original XML."
+    log "Backed up original XML: $ORIGINAL"
+}
+
+prepare_patch() {
+    [ -r "$MOUNTS_FILE" ] || die "Cannot read $MOUNTS_FILE; refusing to patch."
+    [ -f "$CONFIG" ] || die "Expected config not found: $CONFIG"
+    [ -r "$CONFIG" ] || die "Cannot read $CONFIG"
+    mkdir -p "$WORKDIR" || die "Cannot create $WORKDIR"
+
+    if is_mounted; then
+        die "The config path is already mounted. Run rollback first."
+    fi
+
+    backup_original
+
+    if [ -L "$ORIGINAL" ]; then
+        die "Original backup is a symlink; refusing to use it. Remove $ORIGINAL and retry."
+    fi
+
+    if validate_target_rates "$ORIGINAL" >/dev/null 2>&1; then
+        die "The saved original backup already advertises $RATE_LIST. Refusing to treat it as the original. Remove $WORKDIR and retry after restoring the vendor XML."
+    fi
+
+    ensure_awk_tool || die "Could not write the XML parser."
+
+    FINAL_NL=1
+    if [ -s "$ORIGINAL" ]; then
+        last="$(tail -c 1 "$ORIGINAL" 2>/dev/null)"
+        [ -n "$last" ] && FINAL_NL=0
+    fi
+
+    rm -f "$TMP_PATCH"
+    if ! awk -v mode=patch -v rates="$RATE_LIST" -v final_nl="$FINAL_NL" -f "$AWK_TOOL" "$ORIGINAL" > "$TMP_PATCH"; then
+        rm -f "$TMP_PATCH"
+        die "Could not safely patch the three target mixPorts; nothing mounted."
+    fi
+    [ -s "$TMP_PATCH" ] || { rm -f "$TMP_PATCH"; die "Patched XML is empty."; }
+
+    if ! validate_target_rates "$TMP_PATCH"; then
+        rm -f "$TMP_PATCH"
+        die "Patched XML validation failed; nothing mounted."
+    fi
+
+    rm -f "$MASK_ORIG" "$MASK_PATCH"
+    if ! awk -v mode=mask -v rates="$RATE_LIST" -v final_nl=1 -f "$AWK_TOOL" "$ORIGINAL" > "$MASK_ORIG"; then
+        rm -f "$TMP_PATCH" "$MASK_ORIG" "$MASK_PATCH"
+        die "Could not mask the original XML."
+    fi
+    if ! awk -v mode=mask -v rates="$RATE_LIST" -v final_nl=1 -f "$AWK_TOOL" "$TMP_PATCH" > "$MASK_PATCH"; then
+        rm -f "$TMP_PATCH" "$MASK_ORIG" "$MASK_PATCH"
+        die "Could not mask the patched XML."
+    fi
+    if ! cmp -s "$MASK_ORIG" "$MASK_PATCH"; then
+        rm -f "$TMP_PATCH" "$MASK_ORIG" "$MASK_PATCH"
+        die "Patched XML differs outside the three target samplingRates values; refusing overlay."
+    fi
+    rm -f "$MASK_ORIG" "$MASK_PATCH"
+
+    if command -v xmllint >/dev/null 2>&1; then
+        if ! xmllint --noout "$TMP_PATCH"; then
+            rm -f "$TMP_PATCH"
+            die "xmllint rejected the patched XML."
+        fi
+    fi
+
+    META="$(stat -c '%a %u %g' "$CONFIG_REAL" 2>/dev/null)" || {
+        rm -f "$TMP_PATCH"
+        die "stat cannot read config metadata."
+    }
+    set -- $META
+    [ "$#" -eq 3 ] || { rm -f "$TMP_PATCH"; die "Could not parse config mode/owner/group."; }
+    FILE_MODE="$1"
+    FILE_UID="$2"
+    FILE_GID="$3"
+
+    chown "$FILE_UID:$FILE_GID" "$TMP_PATCH" || { rm -f "$TMP_PATCH"; die "Could not preserve XML owner/group."; }
+    chmod "$FILE_MODE" "$TMP_PATCH" || { rm -f "$TMP_PATCH"; die "Could not preserve XML mode."; }
+
+    SELINUX_STATE="$(getenforce 2>/dev/null)"
+    FILE_CONTEXT="$(ls -Zd "$CONFIG_REAL" 2>/dev/null | awk 'NR == 1 {print $1}')"
+    if [ -n "$FILE_CONTEXT" ] && [ "$FILE_CONTEXT" != "?" ]; then
+        command -v chcon >/dev/null 2>&1 || { rm -f "$TMP_PATCH"; die "chcon is unavailable; cannot preserve the SELinux label safely."; }
+        chcon "$FILE_CONTEXT" "$TMP_PATCH" || { rm -f "$TMP_PATCH"; die "Could not preserve the config SELinux label ($FILE_CONTEXT)."; }
+    elif [ "$SELINUX_STATE" = "Enforcing" ]; then
+        rm -f "$TMP_PATCH"
+        die "SELinux is enforcing but the original file label could not be read; refusing overlay."
+    else
+        warn "SELinux label unavailable; continuing because SELinux is not Enforcing."
+    fi
+
+    mv "$TMP_PATCH" "$PATCHED" || { rm -f "$TMP_PATCH"; die "Could not finalize the patched XML."; }
+    if ! validate_target_rates "$PATCHED"; then
+        rm -f "$PATCHED"
+        die "Final patched XML validation failed; nothing mounted."
+    fi
+
+    if command -v sha256sum >/dev/null 2>&1; then
+        log "Original SHA-256: $(sha256sum "$ORIGINAL" | awk '{print $1}')"
+        log "Patched  SHA-256: $(sha256sum "$PATCHED" | awk '{print $1}')"
+    fi
+
+    log "Prepared XML: $PATCHED"
+    log "Changed only samplingRates of mixPorts: primary output, raw, deep_buffer -> $RATE_LIST"
+    log "Original metadata: mode=$FILE_MODE uid=$FILE_UID gid=$FILE_GID SELinux=${FILE_CONTEXT:-unavailable} state=${SELINUX_STATE:-unknown}"
+    log "No vendor partition file was overwritten."
+
+    if command -v diff >/dev/null 2>&1; then
+        log "Patch diff (review before install):"
+        diff -u "$ORIGINAL" "$PATCHED" 2>/dev/null || true
+    fi
+
+    log "PREPARE ONLY: no mount, no service restart, no active audio changes."
+}
+
+run_dumpsys() {
+    if command -v timeout >/dev/null 2>&1; then
+        timeout 20 dumpsys "$@"
+    else
+        dumpsys "$@"
+    fi
+}
+
+get_audio_pid() {
+    pidof audioserver 2>/dev/null | awk 'NR==1{print $1}'
+}
+
+wait_for_stable_audio() {
+    before_pid="$1"
+    last_pid=""
+    stable_count=0
+    elapsed=0
+
+    while [ "$elapsed" -lt 35 ]; do
+        current_pid="$(get_audio_pid)"
+        if [ -n "$current_pid" ] && [ "$current_pid" != "$before_pid" ]; then
+            if [ "$current_pid" = "$last_pid" ]; then
+                stable_count=$((stable_count + 1))
+            else
+                last_pid="$current_pid"
+                stable_count=1
+            fi
+
+            if [ "$stable_count" -ge 8 ]; then
+                if run_dumpsys media.audio_flinger >/dev/null 2>&1 && run_dumpsys media.audio_policy >/dev/null 2>&1; then
+                    log "audioserver stable: PID $current_pid survived the 8-second window; both audio dumpsys calls succeeded."
+                    return 0
+                fi
+                log "PID $current_pid survived, but an audio dumpsys call failed; continuing to monitor."
+            fi
+        else
+            last_pid=""
+            stable_count=0
+        fi
+
+        sleep 1
+        elapsed=$((elapsed + 1))
+    done
+
+    warn "audioserver did not become stable within 35 seconds."
+    warn "No process was killed. Check: logcat -b crash -d -t 300"
+    return 1
+}
+
+restart_audio() {
+    command -v pidof >/dev/null 2>&1 || {
+        warn "pidof is unavailable; cannot confirm audioserver restart."
+        return 1
+    }
+    command -v setprop >/dev/null 2>&1 || {
+        warn "setprop is unavailable; cannot restart audioserver safely."
+        return 1
+    }
+
+    before_pid="$(get_audio_pid)"
+    setprop ctl.restart audioserver 2>/dev/null || {
+        warn "setprop ctl.restart audioserver failed."
+        return 1
+    }
+
+    wait_for_stable_audio "$before_pid"
+}
+
+collect_dumps() {
+    mkdir -p "$WORKDIR" || { warn "Cannot create $WORKDIR"; return 1; }
+    rm -f "$DUMP_AF" "$DUMP_AP"
+
+    if ! run_dumpsys media.audio_flinger > "$DUMP_AF" 2>&1; then
+        if ! run_dumpsys audio_flinger > "$DUMP_AF" 2>&1; then
+            warn "dumpsys media.audio_flinger failed."
+            return 1
+        fi
+    fi
+
+    if ! run_dumpsys media.audio_policy > "$DUMP_AP" 2>&1; then
+        if ! run_dumpsys audio_policy > "$DUMP_AP" 2>&1; then
+            warn "dumpsys media.audio_policy failed."
+            return 1
+        fi
+    fi
+
+    [ -s "$DUMP_AF" ] || { warn "audio_flinger dump is empty."; return 1; }
+    [ -s "$DUMP_AP" ] || { warn "audio_policy dump is empty."; return 1; }
+    grep -q 'Output thread' "$DUMP_AF" || { warn "audio_flinger dump has no Output thread."; return 1; }
+
+    log "Saved: $DUMP_AF"
+    log "Saved: $DUMP_AP"
+    return 0
+}
+
+capture_diagnostics() {
+    [ -r "$CONFIG" ] || { warn "Cannot read $CONFIG; capture aborted."; return 1; }
+
+    stamp="$(date +%Y%m%d_%H%M%S 2>/dev/null)"
+    [ -n "$stamp" ] || stamp="unknown_time"
+    CAPTURE_DIR="$DIAG_ROOT/GarnetAudioDiag_v3_3_$stamp"
+    umask 077
+    mkdir -p "$CAPTURE_DIR" || { warn "Cannot create $CAPTURE_DIR"; return 1; }
+
+    {
+        echo "Collected: $(date 2>/dev/null)"
+        echo "Identity: $(id 2>/dev/null)"
+        echo "SELinux: $(getenforce 2>/dev/null)"
+        echo "audioserver PID(s): $(pidof audioserver 2>/dev/null)"
+        echo "Audio policy path: $CONFIG"
+        if [ -r "$MOUNTS_FILE" ] && is_mounted; then
+            echo "Audio policy mount: YES (source: $(mount_source))"
+        else
+            echo "Audio policy mount: NO or unknown"
+        fi
+        for prop in ro.product.model ro.product.device ro.build.fingerprint ro.build.version.release ro.build.version.sdk ro.build.version.incremental ro.vendor.build.fingerprint; do
+            echo "$prop=$(getprop "$prop" 2>/dev/null)"
+        done
+    } > "$CAPTURE_DIR/device_status.txt" 2>&1
+
+    if ! run_dumpsys media.audio_flinger > "$CAPTURE_DIR/audio_flinger.txt" 2>&1; then
+        run_dumpsys audio_flinger > "$CAPTURE_DIR/audio_flinger.txt" 2>&1 || true
+    fi
+    if ! run_dumpsys media.audio_policy > "$CAPTURE_DIR/audio_policy.txt" 2>&1; then
+        run_dumpsys audio_policy > "$CAPTURE_DIR/audio_policy.txt" 2>&1 || true
+    fi
+    run_dumpsys audio > "$CAPTURE_DIR/audio_service.txt" 2>&1 || true
+
+    logcat -b crash -d -t 300 > "$CAPTURE_DIR/crash_log.txt" 2>&1 || true
+    logcat -b all -d -t 600 > "$CAPTURE_DIR/recent_logcat.txt" 2>&1 || true
+    cat "$CONFIG" > "$CAPTURE_DIR/audio_policy_configuration.xml" 2>/dev/null || warn "Could not copy the active policy XML."
+    grep -E " $CONFIG | $MOUNT_TARGET " "$MOUNTS_FILE" > "$CAPTURE_DIR/mounts.txt" 2>/dev/null || true
+
+    {
+        echo "=== Relevant audio properties ==="
+        getprop 2>/dev/null | grep -iE 'audio|dolby|misound|soundfx|vendor.audio'
+        echo
+        echo "=== Audio-related packages ==="
+        pm list packages --user 0 2>/dev/null | grep -iE 'misound|dolby|audio|poweramp|neutron'
+    } > "$CAPTURE_DIR/audio_environment.txt" 2>&1
+
+    [ -s "$CAPTURE_DIR/audio_flinger.txt" ] || { warn "Captured audio_flinger.txt is empty."; return 1; }
+    grep -q 'Output thread' "$CAPTURE_DIR/audio_flinger.txt" || { warn "Captured audio_flinger.txt has no Output thread."; return 1; }
+
+    analyze_flinger "$CAPTURE_DIR/audio_flinger.txt" > "$CAPTURE_DIR/audio_flinger_summary.txt" 2>&1 || true
+
+    log "Capture saved to: $CAPTURE_DIR"
+    log "Run this while the wired headset is plugged in and the 192 kHz FLAC is actively playing."
+    log "From Windows: adb -d pull $CAPTURE_DIR ."
+    echo
+    cat "$CAPTURE_DIR/audio_flinger_summary.txt"
+    return 0
+}
+
+analyze_flinger() {
+    awk '
+    function emit(    wired, r192, active) {
+        if (!have) {
+            return
+        }
+        wired = (devices ~ /AUDIO_DEVICE_OUT_WIRED_HEADSET|AUDIO_DEVICE_OUT_WIRED_HEADPHONE/)
+        r192 = (rate ~ /192000/)
+        active = (standby !~ /Standby:[ \t]*yes/)
+        if (is_mixer) {
+            print header
+            print "  " rate
+            print "  " devices
+            print "  " standby
+            print "  " hal
+            if (stream != "") {
+                print "  " stream
+            }
+            if (wired) {
+                wired_seen = 1
+                if (r192 && active) {
+                    pass = 1
+                }
+                if (r192 && !active) {
+                    inactive192 = 1
+                }
+                if (!r192) {
+                    other_rate = 1
+                }
+            } else if (r192) {
+                other192 = 1
+            }
+        } else {
+            if (wired && r192) {
+                direct192 = 1
+            }
+        }
+        have = 0
+    }
+    /^[ \t]*Output thread / {
+        emit()
+        have = 1
+        header = $0
+        is_mixer = ($0 ~ /type 0 \(MIXER\)/)
+        rate = "(rate not shown)"
+        devices = "(devices not shown)"
+        standby = "(standby not shown)"
+        hal = "(HAL format not shown)"
+        stream = ""
+        next
+    }
+    have && /^[^ \t]/ && NF > 0 {
+        emit()
+        next
+    }
+    have && /Sample rate:/ { rate = $0 }
+    have && /Output devices?:/ { devices = $0 }
+    have && /Standby:/ { standby = $0 }
+    have && /HAL format:/ { hal = $0 }
+    have && /AudioStreamOut:/ { stream = $0 }
+    have && /^[ \t]*Type:[ \t]*0 \(MIXER\)/ { is_mixer = 1 }
+    END {
+        emit()
+        print ""
+        print "Interpretation:"
+        if (pass) {
+            print "RESULT: PASS - a wired (headset/headphone) MIXER thread is active at 192000 Hz."
+        } else if (wired_seen) {
+            print "RESULT: NOT PASS - a wired MIXER thread exists, but no active wired MIXER thread reports 192000 Hz."
+        } else {
+            print "RESULT: INCONCLUSIVE - no wired headset/headphone MIXER thread was found."
+        }
+        if (other192) {
+            print "NOTE: Another non-wired MIXER thread reports 192000 Hz; that does not count as wired PASS."
+        }
+        if (direct192) {
+            print "NOTE: A DIRECT (non-MIXER) wired thread reports 192000 Hz; the shared MIXER experiment is not proven by it."
+        }
+        if (inactive192) {
+            print "NOTE: A wired MIXER thread reports 192000 Hz but is in standby; start playback and re-run verify."
+        }
+        if (other_rate) {
+            print "NOTE: At least one wired MIXER thread is not at 192000 Hz."
+        }
+        print "NOTE: This checks the AudioFlinger MIXER thread and its routed device. It does NOT prove the physical DAC clock, analog filter, or bit-perfect output."
+    }
+    ' "$1"
+}
+
+verify_audio() {
+    require_root
+    resolve_config
+    [ -r "$MOUNTS_FILE" ] || die "Cannot read $MOUNTS_FILE; refusing to verify."
+
+    log "Config path: $CONFIG"
+    log "Real path: $MOUNT_TARGET"
+    if is_mounted; then
+        log "Overlay: MOUNTED (source: $(mount_source))"
+    else
+        log "Overlay: not mounted (baseline measurement)"
+    fi
+    log "audioserver PID: $(get_audio_pid)"
+
+    if capture_diagnostics; then
+        af_dump="$CAPTURE_DIR/audio_flinger.txt"
+        ap_dump="$CAPTURE_DIR/audio_policy.txt"
+        SUMMARY="$CAPTURE_DIR/verify_summary.txt"
+    else
+        warn "Full capture failed; falling back to workdir dumps."
+        collect_dumps || die "Could not collect audio dumps."
+        af_dump="$DUMP_AF"
+        ap_dump="$DUMP_AP"
+        mkdir -p "$WORKDIR" || die "Cannot create $WORKDIR for the verify summary."
+    fi
+
+    rm -f "$SUMMARY"
+    analyze_flinger "$af_dump" > "$SUMMARY" || die "Could not analyze the audio_flinger dump."
+
+    if is_mounted; then
+        echo "CONTEXT: overlay is MOUNTED at verification time." >> "$SUMMARY"
+    else
+        echo "CONTEXT: overlay is NOT mounted (baseline)." >> "$SUMMARY"
+    fi
+    echo "CONTEXT: config path $CONFIG (real $MOUNT_TARGET)" >> "$SUMMARY"
+    if [ -n "$CAPTURE_DIR" ]; then
+        echo "CONTEXT: diagnostic capture $CAPTURE_DIR" >> "$SUMMARY"
+    fi
+
+    cat "$SUMMARY"
+    echo
+
+    log "Audio policy source:"
+    grep -E 'Config source:|config source' "$ap_dump" 2>/dev/null || log "  (not shown in dump)"
+    echo
+
+    log "Visible policy hash comparison:"
+    if [ -f "$ORIGINAL" ] && cmp -s "$CONFIG" "$ORIGINAL"; then
+        log "  visible config matches ORIGINAL backup"
+    fi
+    if [ -f "$PATCHED" ] && cmp -s "$CONFIG" "$PATCHED"; then
+        log "  visible config matches PATCHED file"
+    fi
+    if [ ! -f "$ORIGINAL" ] && [ ! -f "$PATCHED" ]; then
+        log "  no v3.3 backup/patch files present"
+    fi
+    echo
+
+    log "This verifies the AudioFlinger MIXER thread, not the physical DAC clock or analog bit-perfect output."
+
+    if grep -q '^RESULT: PASS' "$SUMMARY"; then
+        return 0
+    fi
+    if grep -q '^RESULT: NOT PASS' "$SUMMARY"; then
+        return 10
+    fi
+    return 11
+}
+
+show_status() {
+    require_root
+    resolve_config
+
+    log "Device: $(getprop ro.product.model 2>/dev/null) / $(getprop ro.product.device 2>/dev/null)"
+    log "Build: $(getprop ro.build.fingerprint 2>/dev/null)"
+    log "Android: $(getprop ro.build.version.release 2>/dev/null) SDK $(getprop ro.build.version.sdk 2>/dev/null)"
+    log "Vendor build: $(getprop ro.vendor.build.fingerprint 2>/dev/null)"
+    log "Audio policy: $CONFIG"
+
+    if [ -r "$MOUNTS_FILE" ]; then
+        if is_mounted; then
+            log "OVERLAY STATUS: MOUNTED (source: $(mount_source))"
+        else
+            log "OVERLAY STATUS: no mount at the audio-policy path"
+        fi
+    else
+        log "OVERLAY STATUS: unknown ($MOUNTS_FILE unreadable)"
+    fi
+
+    if [ -f "$OLD_MARKER" ]; then
+        log "Old v3.2 marker: present ($OLD_MARKER)"
+    else
+        log "Old v3.2 marker: absent"
+    fi
+    if [ -f "$MARKER" ]; then
+        log "v3.3 marker: present ($MARKER)"
+    else
+        log "v3.3 marker: absent"
+    fi
+
+    log "audioserver PID(s): $(pidof audioserver 2>/dev/null)"
+    log "SELinux: $(getenforce 2>/dev/null || echo unknown)"
+}
+
+show_profiles() {
+    [ -r "$CONFIG" ] || die "Cannot read $CONFIG"
+    log "Policy declarations (read-only; advertised profiles are not proof of HAL support):"
+    grep -n -E -B 1 -A 8 'name="(primary output|raw|deep_buffer|direct_pcm)"|tagName="Wired Headset"|tagName="Wired Headphones"' "$CONFIG" 2>/dev/null || log "  (no matching profile declarations found by grep)"
+}
+
+show_target_profiles() {
+    require_root
+    resolve_config
+    [ -r "$CONFIG" ] || die "Cannot read $CONFIG"
+
+    log "Config path: $CONFIG"
+    log "Real path: $MOUNT_TARGET"
+    if is_mounted; then
+        log "Overlay: MOUNTED (source: $(mount_source))"
+    else
+        log "Overlay: not mounted"
+    fi
+    log "SELinux: $(getenforce 2>/dev/null || echo unknown)"
+    log "audioserver PID: $(pidof audioserver 2>/dev/null | awk 'NR==1{print $1}')"
+
+    log "Config metadata:"
+    ls -lZ "$CONFIG_REAL" 2>/dev/null || ls -l "$CONFIG_REAL" 2>/dev/null || true
+
+    if command -v sha256sum >/dev/null 2>&1; then
+        log "Visible config SHA-256: $(sha256sum "$CONFIG" | awk '{print $1}')"
+    fi
+    echo
+
+    log "Target mixPort blocks (read-only):"
+    awk '
+        function flush() {
+            if (buf != "" && target) {
+                print buf
+            }
+            buf = ""
+            target = 0
+            inblock = 0
+        }
+        /<mixPort[ \t\r\n\/>]/ {
+            inblock = 1
+            buf = $0
+            if ($0 ~ /name="primary output"|name="raw"|name="deep_buffer"/) {
+                target = 1
+            }
+            if ($0 ~ /<\/mixPort>/) {
+                flush()
+            }
+            next
+        }
+        inblock {
+            buf = buf "\n" $0
+            if (buf ~ /name="primary output"|name="raw"|name="deep_buffer"/) {
+                target = 1
+            }
+            if ($0 ~ /<\/mixPort>/) {
+                flush()
+            }
+        }
+    ' "$CONFIG"
+    echo
+
+    log "direct_pcm block (read-only; DIRECT does not prove MIXER):"
+    awk '
+        /name="direct_pcm"/ {
+            print
+            for (i = 0; i < 12 && (getline line) > 0; i++) {
+                print line
+                if (line ~ /<\/mixPort>/) {
+                    break
+                }
+            }
+        }
+    ' "$CONFIG"
+    echo
+
+    log "Wired Headset devicePort block (read-only):"
+    awk '
+        /tagName="Wired Headset"/ {
+            print
+            for (i = 0; i < 20 && (getline line) > 0; i++) {
+                print line
+                if (line ~ /<\/devicePort>/) {
+                    break
+                }
+            }
+        }
+    ' "$CONFIG"
+    echo
+
+    log "xi:include lines:"
+    grep -n 'xi:include' "$CONFIG" 2>/dev/null || log "  (none)"
+    echo
+
+    log "Tool availability:"
+    for t in nsenter chcon xmllint sha256sum setprop pidof timeout; do
+        if command -v "$t" >/dev/null 2>&1; then
+            log "  $t: yes"
+        else
+            log "  $t: no"
+        fi
+    done
+    echo
+
+    log "Saved files:"
+    for f in "$ORIGINAL" "$PATCHED" "$MARKER"; do
+        if [ -f "$f" ]; then
+            if command -v sha256sum >/dev/null 2>&1; then
+                log "  $f ($(sha256sum "$f" | awk '{print $1}'))"
+            else
+                log "  $f"
+            fi
+        else
+            log "  $f (missing)"
+        fi
+    done
+
+    if [ ! -f "$CONFIG" ]; then
+        log "Configured policy missing; candidate files:"
+        find /vendor/etc /odm/etc /system/etc /system_ext/etc /product/etc -iname 'audio_policy_configuration*.xml' 2>/dev/null | sort || true
+    fi
+}
+
+install_fail_cleanup() {
+    INSTALL_ACTIVE=0
+    trap - 0 INT TERM HUP
+    remove_overlay_quiet
+}
+
+on_install_signal() {
+    log "Interrupted; cleaning up..."
+    exit 130
+}
+
+on_install_exit() {
+    rc=$?
+    trap - 0
+    if [ "${INSTALL_ACTIVE:-0}" = "1" ]; then
+        INSTALL_ACTIVE=0
+        log "Install did not complete; removing the temporary overlay..."
+        remove_overlay_quiet
+        setprop ctl.restart audioserver 2>/dev/null
+        warn "If audio is still abnormal, reboot the phone."
+    fi
+    exit "$rc"
+}
+
+install_overlay() {
+    if [ "${GARNET_ALLOW_UNSAFE_INSTALL:-0}" != "1" ] || [ "${GARNET_ACCEPT_AUDIO_CRASH_RISK:-0}" != "1" ]; then
+        die "Install is disabled by default. v4 found that the previous 48/96/192 kHz overlay was followed by repeated audioserver SIGABRT crashes ('Error frame size was 0 but must be greater than zero'). Do not re-enable it until the HAL/device-port capabilities are understood. Use 'inspect', 'capture', and 'verify' first. To override at your own risk, set GARNET_ALLOW_UNSAFE_INSTALL=1 and GARNET_ACCEPT_AUDIO_CRASH_RISK=1."
+    fi
+    warn "UNSAFE INSTALL OVERRIDE ENABLED. The previous overlay caused audioserver crashes. This may break audio until reboot."
+
+    require_root
+    resolve_config
+    [ -r "$MOUNTS_FILE" ] || die "Cannot read $MOUNTS_FILE; refusing to install."
+    require_shared_namespace
+
+    if is_mounted; then
+        ensure_awk_tool || die "Could not prepare the XML parser."
+        if is_strict_overlay; then
+            log "This script's strict overlay is already mounted at $MOUNT_TARGET."
+            log "Nothing to install. Run verify during playback, or rollback first."
+            return 0
+        fi
+        if is_known_overlay; then
+            die "An overlay is already mounted at $MOUNT_TARGET. Run rollback first, then install. This script will not replace an active overlay."
+        fi
+        die "A mount exists at $MOUNT_TARGET but it is not recognized as a garnet hires overlay. Refusing to modify it. Reboot to clear it."
+    fi
+
+    prepare_patch
+
+    INSTALL_ACTIVE=1
+    trap 'on_install_signal' INT TERM HUP
+    trap 'on_install_exit' 0
+
+    log "Mounting patched XML over $MOUNT_TARGET ..."
+    if ! mount -o bind "$PATCHED" "$MOUNT_TARGET"; then
+        INSTALL_ACTIVE=0
+        trap - 0 INT TERM HUP
+        if is_mounted; then
+            remove_overlay_quiet
+        fi
+        die "Bind mount failed; no vendor file was written."
+    fi
+
+    if ! cmp -s "$PATCHED" "$CONFIG"; then
+        install_fail_cleanup
+        die "Mounted config does not match the patched file; overlay removed."
+    fi
+
+    if ! validate_target_rates "$CONFIG"; then
+        install_fail_cleanup
+        die "Mounted config validation failed; overlay removed."
+    fi
+
+    if ! is_strict_overlay; then
+        install_fail_cleanup
+        die "Mounted config differs outside the three target samplingRates; overlay removed."
+    fi
+
+    rm -f "$MARKER" "$OLD_MARKER"
+    if ! touch "$MARKER"; then
+        install_fail_cleanup
+        die "Could not write the overlay marker; overlay removed."
+    fi
+
+    log "Overlay visible. Restarting audioserver via ctl.restart (no direct signal)..."
+    if ! restart_audio; then
+        install_fail_cleanup
+        log "Attempting one more audioserver restart after removing the overlay..."
+        restart_audio || warn "audioserver did not come back; reboot the phone to restore audio."
+        die "audioserver restart failed; overlay removed."
+    fi
+
+    if ! collect_dumps; then
+        install_fail_cleanup
+        restart_audio || warn "audioserver did not come back after rollback; reboot the phone."
+        die "Post-install dumps failed; overlay removed."
+    fi
+
+    rm -f "$SUMMARY"
+    if ! analyze_flinger "$DUMP_AF" > "$SUMMARY"; then
+        install_fail_cleanup
+        restart_audio || warn "audioserver did not come back after rollback; reboot the phone."
+        die "Could not analyze the audio dump; overlay removed."
+    fi
+    echo "CONTEXT: overlay is MOUNTED at install time." >> "$SUMMARY"
+    cat "$SUMMARY"
+
+    INSTALL_ACTIVE=0
+    trap - 0 INT TERM HUP
+
+    echo
+    log "Install is NOT success. It is only active until verify reports PASS."
+    log "1. Keep the 3.5 mm plug inserted."
+    log "2. Play a 192 kHz FLAC in a shared/mixed output mode (not exclusive/direct)."
+    log "3. Run: su -c 'sh $0 verify'"
+    log "Rollback: su -c 'sh $0 rollback' (reboot also removes the runtime overlay)."
+    warn "v4 observed audioserver SIGABRT after this overlay. If audio crashes or disappears, run rollback or reboot immediately."
+}
+
+rollback_overlay() {
+    require_root
+    resolve_config
+    [ -r "$MOUNTS_FILE" ] || die "Cannot read $MOUNTS_FILE; refusing to roll back."
+    require_shared_namespace
+
+    if ! is_mounted; then
+        if [ -f "$MARKER" ] || [ -f "$OLD_MARKER" ]; then
+            log "No mount, but an overlay marker exists (a previous rollback may have been interrupted). Restarting audioserver..."
+            rm -f "$MARKER" "$OLD_MARKER"
+            restart_audio || warn "Could not restart audioserver; reboot the phone."
+        else
+            log "No bind mount exists at $MOUNT_TARGET. Nothing to roll back."
+        fi
+        return 0
+    fi
+
+    ensure_awk_tool || die "Could not prepare the XML parser."
+    if ! is_known_overlay; then
+        die "A mount exists at $MOUNT_TARGET but it is not recognized as a garnet hires overlay. Refusing to unmount it. Reboot to clear it."
+    fi
+
+    log "Unmounting temporary overlay..."
+    if ! umount "$MOUNT_TARGET" 2>/dev/null; then
+        warn "Normal unmount failed; trying lazy unmount..."
+        umount -l "$MOUNT_TARGET" 2>/dev/null || die "Unmount failed. Reboot to remove the runtime bind mount."
+    fi
+
+    if is_mounted; then
+        die "Unmount reported success but the mount is still present. Reboot to clear it."
+    fi
+    rm -f "$MARKER" "$OLD_MARKER"
+
+    if [ -f "$ORIGINAL" ]; then
+        if cmp -s "$CONFIG" "$ORIGINAL"; then
+            log "Original XML is visible again (matches backup)."
+        else
+            warn "Visible XML does not match the saved original backup. Do not edit; reboot if audio is abnormal."
+        fi
+    else
+        warn "No original backup exists to compare against."
+    fi
+
+    if ! restart_audio; then
+        die "Overlay removed, but audioserver restart was not confirmed. Reboot to reload the original policy."
+    fi
+
+    log "Rollback complete; original vendor policy is active."
+}
+
+MODE="${1:-inspect}"
+
+case "$MODE" in
+    inspect|capture|prepare|install|verify|rollback)
+        ;;
+    -h|--help|help)
+        usage
+        exit 0
+        ;;
+    *)
+        usage
+        exit 2
+        ;;
+esac
+
+case "$MODE" in
+    inspect)
+        require_root
+        resolve_config
+        show_status
+        show_profiles
+        show_target_profiles
+        ;;
+    capture)
+        require_root
+        resolve_config
+        capture_diagnostics
+        rc=$?
+        exit "$rc"
+        ;;
+    prepare)
+        require_root
+        resolve_config
+        prepare_patch
+        ;;
+    install)
+        install_overlay
+        ;;
+    verify)
+        verify_audio
+        rc=$?
+        exit "$rc"
+        ;;
+    rollback)
+        rollback_overlay
+        ;;
+esac
