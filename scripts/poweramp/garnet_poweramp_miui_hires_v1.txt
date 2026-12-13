@@ -1,0 +1,543 @@
+#!/system/bin/sh
+# garnet_poweramp_miui_hires_v1.sh
+#
+# Purpose:
+#   Enable Poweramp's MIUI Hi-Res / AudioTrack-HD output path on the
+#   Redmi Note 13 Pro 5G (garnet) by changing one runtime property:
+#
+#       ro.miui.ui.version.code = 11
+#
+#   This is the change that was actually observed to move Poweramp from
+#   the ordinary 48 kHz shared MIXER path to a DIRECT 192 kHz / 24-bit
+#   wired-headset path.
+#
+# What this script does NOT do:
+#   - It does NOT modify audio_policy_configuration.xml.
+#   - It does NOT bind-mount anything.
+#   - It does NOT restart audioserver.
+#   - It does NOT edit Poweramp app data or settings.
+#   - It does NOT write to /vendor, /system, boot, or any partition.
+#
+# Observed evidence on:
+#   garnet / HyperOS 3.0.304.0.WNRMIXM / Android 16 / Poweramp build-1039-uni
+#
+#   Property 816 (stock):
+#     wired MIXER thread AudioOut_25
+#     Sample rate: 48000 Hz
+#     HAL format: 0x6 (AUDIO_FORMAT_PCM_24_BIT_PACKED)
+#     flags: AUDIO_OUTPUT_FLAG_DEEP_BUFFER
+#
+#   Property 11:
+#     wired DIRECT thread AudioOut_6D
+#     Sample rate: 192000 Hz
+#     HAL format: 0x6 (AUDIO_FORMAT_PCM_24_BIT_PACKED)
+#     flags: AUDIO_OUTPUT_FLAG_DIRECT
+#     active Poweramp track UID 10523
+#
+#   The DIRECT thread had a non-zero processing frame size (6 bytes) and
+#   was stable during playback. This is different from the earlier XML
+#   overlay crash ("Error frame size was 0 but must be greater than zero").
+#
+# Important limitation:
+#   AudioFlinger evidence proves the Android/HAL stream is configured for
+#   192 kHz / 24-bit PCM. It does NOT prove the physical analog DAC/codec
+#   is electrically producing a 192 kHz signal. That requires measurement
+#   or an external DAC indicator.
+#
+# Safety:
+#   - The property is runtime-only. Reboot restores the stock value.
+#   - The script saves the original property before changing it.
+#   - `restore` sets the saved value back (default stock 816).
+#   - Changing this property can affect MIUI/HyperOS system components,
+#     not just Poweramp. Use `restore` or reboot if anything misbehaves.
+#
+# Usage:
+#   sh garnet_poweramp_miui_hires_v1.sh inspect
+#   su -c 'sh garnet_poweramp_miui_hires_v1.sh apply'
+#   sh garnet_poweramp_miui_hires_v1.sh restart
+#   sh garnet_poweramp_miui_hires_v1.sh verify
+#   sh garnet_poweramp_miui_hires_v1.sh capture
+#   su -c 'sh garnet_poweramp_miui_hires_v1.sh restore'
+#
+# Default mode is `inspect` (read-only).
+
+PKG="com.maxmpz.audioplayer"
+PROP="ro.miui.ui.version.code"
+TARGET="11"
+STOCK_DEFAULT="816"
+
+WORKDIR="${GARNET_WORKDIR:-/data/local/tmp/garnet_poweramp_miui_hires}"
+ORIG_FILE="$WORKDIR/original_property.txt"
+AF_FILE="$WORKDIR/audio_flinger.txt"
+AP_FILE="$WORKDIR/audio_policy.txt"
+AUDIO_FILE="$WORKDIR/audio.txt"
+ANALYZER="$WORKDIR/af_analyze.awk"
+ANALYZER_VERSION="v1-20261213"
+
+CAPTURE_ROOT="${GARNET_DIAG_ROOT:-/sdcard}"
+CAPTURE_DIR=""
+
+log()  { echo "[garnet-poweramp-hires] $*"; }
+warn() { echo "[garnet-poweramp-hires] WARNING: $*" >&2; }
+die()  { echo "[garnet-poweramp-hires] ERROR: $*" >&2; exit 1; }
+
+usage() {
+    cat <<EOF
+Usage: sh $0 <mode>
+
+Modes:
+  inspect   Read-only: property, Poweramp, resetprop, active wired output
+  apply     Set $PROP=$TARGET, save original, restart Poweramp
+  restart   Force-stop and relaunch Poweramp only
+  verify    Capture dumps and verify active wired 192 kHz / 24-bit output
+  capture   Save diagnostics under $CAPTURE_ROOT/GarnetPowerampHiRes_<timestamp>
+  restore   Restore saved original property (default $STOCK_DEFAULT), restart Poweramp
+
+Exit codes for verify:
+  0  PASS
+  10 NOT PASS
+  11 INCONCLUSIVE
+  1  error
+
+Notes:
+  - apply/restore need root and resetprop (KernelSU/Magisk).
+  - inspect/verify/capture do not change the property.
+  - The property change is runtime-only; reboot restores stock.
+EOF
+}
+
+require_root() {
+    [ "$(id -u 2>/dev/null)" = "0" ] || die "Root required. Run through su -c."
+}
+
+ensure_workdir() {
+    mkdir -p "$WORKDIR" || { warn "Cannot create $WORKDIR"; return 1; }
+    return 0
+}
+
+find_resetprop() {
+    for c in "$(command -v resetprop 2>/dev/null)" \
+             /data/adb/ksu/bin/resetprop \
+             /data/adb/magisk/resetprop \
+             /system/bin/resetprop; do
+        if [ -n "$c" ] && [ -x "$c" ]; then
+            printf '%s\n' "$c"
+            return 0
+        fi
+    done
+    return 1
+}
+
+poweramp_version() {
+    dumpsys package "$PKG" 2>/dev/null | awk -F= '/versionName=/{print $2; exit}'
+}
+
+poweramp_uid() {
+    uid="$(dumpsys package "$PKG" 2>/dev/null | awk -F= '/userId=/{gsub(/[^0-9]/,"",$2); print $2; exit}')"
+    if [ -z "$uid" ]; then
+        uid="$(cmd package list packages -U 2>/dev/null | awk -v p="package:$PKG " 'index($0,p)==1 {sub(/.*uid:/,""); print; exit}')"
+    fi
+    printf '%s' "$uid"
+}
+
+run_dumpsys() {
+    if command -v timeout >/dev/null 2>&1; then
+        timeout 20 dumpsys "$@"
+    else
+        dumpsys "$@"
+    fi
+}
+
+collect_dumps() {
+    ensure_workdir || return 1
+
+    if ! run_dumpsys media.audio_flinger > "$AF_FILE" 2>&1; then
+        if ! run_dumpsys audio_flinger > "$AF_FILE" 2>&1; then
+            warn "dumpsys media.audio_flinger failed."
+            return 1
+        fi
+    fi
+
+    if ! run_dumpsys media.audio_policy > "$AP_FILE" 2>&1; then
+        if ! run_dumpsys audio_policy > "$AP_FILE" 2>&1; then
+            warn "dumpsys media.audio_policy failed."
+            return 1
+        fi
+    fi
+
+    run_dumpsys audio > "$AUDIO_FILE" 2>&1 || warn "dumpsys audio failed (optional)."
+
+    [ -s "$AF_FILE" ] || { warn "audio_flinger dump is empty."; return 1; }
+    [ -s "$AP_FILE" ] || { warn "audio_policy dump is empty."; return 1; }
+    grep -q 'Output thread' "$AF_FILE" || { warn "No Output thread in audio_flinger dump."; return 1; }
+
+    return 0
+}
+
+ensure_analyzer() {
+    ensure_workdir || return 1
+    if [ -f "$ANALYZER" ] && grep -q "ANALYZER_VERSION=$ANALYZER_VERSION" "$ANALYZER" 2>/dev/null; then
+        return 0
+    fi
+    rm -f "$ANALYZER"
+    cat > "$ANALYZER" <<'AWK_EOF'
+# ANALYZER_VERSION=v1-20261213
+BEGIN {
+    header = ""
+    block = ""
+    pass = 0
+    active_wired = 0
+    wired_seen = 0
+    pass_type = ""
+    uid_mismatch = 0
+    other192 = 0
+}
+/Output thread / {
+    emit()
+    header = $0
+    block = ""
+    next
+}
+{
+    if (header != "") {
+        block = block $0 "\n"
+    }
+}
+END {
+    emit()
+    print ""
+    if (pass) {
+        print "RESULT: PASS - active wired " pass_type " output at 192000 Hz / 24-bit."
+    } else if (active_wired) {
+        print "RESULT: NOT PASS - active wired output, but not 192000 Hz / 24-bit."
+    } else {
+        print "RESULT: INCONCLUSIVE - no active wired headset/headphone output thread."
+    }
+    if (uid_mismatch) {
+        print "NOTE: The active wired track UID does not match Poweramp's UID."
+    }
+    if (other192) {
+        print "NOTE: Another non-wired thread is at 192000 Hz; it does not count as wired PASS."
+    }
+    print "NOTE: This checks the AudioFlinger/HAL stream. It does not prove the analog DAC clock."
+    if (pass) exit 0
+    if (active_wired) exit 10
+    exit 11
+}
+function emit(    L, n, i, line, line2, rate, format, devices, standby, flags, track_uid, type, wired, active, is24, f, g, uid, a) {
+    if (header == "") return
+
+    type = "UNKNOWN"
+    if (header ~ /type 0 \(MIXER\)/) type = "MIXER"
+    else if (header ~ /type 1 \(DIRECT\)/) type = "DIRECT"
+    else if (header ~ /type 4 \(OFFLOAD\)/) type = "OFFLOAD"
+
+    rate = 0
+    format = ""
+    devices = ""
+    standby = ""
+    flags = ""
+    track_uid = ""
+
+    n = split(block, L, "\n")
+    for (i = 1; i <= n; i++) {
+        line = L[i]
+
+        if (line ~ /Sample rate:/) {
+            split(line, a, ":")
+            gsub(/[^0-9]/, "", a[2])
+            rate = a[2] + 0
+        }
+        if (line ~ /HAL format:/) format = line
+        if (line ~ /Output devices?:/) devices = line
+        if (line ~ /Standby:/) standby = line
+        if (line ~ /AudioStreamOut:/) flags = line
+
+        if (line ~ /^[ \t]*[0-9]+[ \t]+yes[ \t]+[0-9]+\/[ \t]*[0-9]+/) {
+            line2 = line
+            sub(/^[ \t]+/, "", line2)
+            split(line2, f, /[ \t]+/)
+            uid = ""
+            if (f[3] ~ /\//) {
+                split(f[3], g, "/")
+                uid = g[2]
+            }
+            if (uid == "") uid = f[4]
+            gsub(/[^0-9]/, "", uid)
+            if (uid != "") track_uid = uid
+        }
+    }
+
+    wired = (devices ~ /AUDIO_DEVICE_OUT_WIRED_HEADSET|AUDIO_DEVICE_OUT_WIRED_HEADPHONE/)
+    active = (standby !~ /Standby:[ \t]*yes/)
+    is24 = (format ~ /PCM_24/ || format ~ /0x6/)
+
+    if (wired) {
+        wired_seen = 1
+        print "Wired thread: " header
+        print "  Type: " type
+        print "  Rate: " rate " Hz"
+        if (format != "") print "  " format
+        if (devices != "") print "  " devices
+        if (standby != "") print "  " standby
+        if (flags != "") print "  " flags
+        if (track_uid != "") print "  Track UID: " track_uid
+
+        if (active) active_wired = 1
+
+        if (active && rate == 192000 && is24) {
+            if (pkg_uid == "" || track_uid == "" || track_uid == pkg_uid) {
+                pass = 1
+                pass_type = type
+            }
+        }
+
+        if (active && pkg_uid != "" && track_uid != "" && track_uid != pkg_uid) {
+            uid_mismatch = 1
+        }
+    } else if (active && rate == 192000) {
+        other192 = 1
+    }
+
+    header = ""
+    block = ""
+}
+AWK_EOF
+    [ -s "$ANALYZER" ] || { warn "Could not write analyzer."; return 1; }
+    return 0
+}
+
+analyze_dumps() {
+    pkg_uid="$(poweramp_uid)"
+    ensure_analyzer || return 1
+    awk -v pkg_uid="$pkg_uid" -f "$ANALYZER" "$AF_FILE"
+}
+
+restart_poweramp() {
+    log "Force-stopping Poweramp..."
+    am force-stop "$PKG" >/dev/null 2>&1 || warn "am force-stop failed."
+
+    sleep 1
+
+    activity="$(cmd package resolve-activity --brief --user 0 "$PKG" 2>/dev/null | awk 'NF{last=$0} END{print last}')"
+    case "$activity" in
+        */*)
+            log "Launching $activity"
+            am start -n "$activity" >/dev/null 2>&1 || warn "am start failed; open Poweramp manually."
+            ;;
+        *)
+            log "Launching Poweramp via monkey..."
+            monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || warn "Could not launch Poweramp; open it manually."
+            ;;
+    esac
+
+    sleep 1
+}
+
+inspect_mode() {
+    ensure_workdir || return 1
+
+    log "Property $PROP=$(getprop "$PROP" 2>/dev/null)"
+    log "Property ro.miui.ui.version.name=$(getprop ro.miui.ui.version.name 2>/dev/null)"
+    log "Android $(getprop ro.build.version.release 2>/dev/null) / SDK $(getprop ro.build.version.sdk 2>/dev/null)"
+    log "Device $(getprop ro.product.device 2>/dev/null) / $(getprop ro.product.model 2>/dev/null)"
+    log "Poweramp path: $(pm path "$PKG" 2>/dev/null || echo not-installed)"
+    log "Poweramp version: $(poweramp_version)"
+    log "Poweramp UID: $(poweramp_uid)"
+    log "resetprop: $(find_resetprop 2>/dev/null || echo missing)"
+
+    if [ -f "$ORIG_FILE" ]; then
+        log "Saved original property: $(cat "$ORIG_FILE" 2>/dev/null)"
+    else
+        log "Saved original property: none"
+    fi
+
+    if collect_dumps; then
+        log "Active wired output summary:"
+        analyze_dumps
+        rc=$?
+        log "Analyzer result code: $rc"
+    else
+        warn "Could not collect audio dumps."
+    fi
+
+    return 0
+}
+
+apply_mode() {
+    require_root
+    pm path "$PKG" >/dev/null 2>&1 || die "Poweramp is not installed."
+
+    resetprop_bin="$(find_resetprop | awk 'NR==1{print; exit}')"
+    [ -n "$resetprop_bin" ] || die "resetprop not found. Enable KernelSU/Magisk root with resetprop."
+
+    ensure_workdir || die "Cannot create $WORKDIR"
+
+    current="$(getprop "$PROP" 2>/dev/null)"
+    if [ -f "$ORIG_FILE" ]; then
+        orig="$(cat "$ORIG_FILE" 2>/dev/null)"
+    else
+        if [ "$current" = "$TARGET" ]; then
+            orig="$STOCK_DEFAULT"
+        else
+            orig="$current"
+        fi
+        printf '%s\n' "$orig" > "$ORIG_FILE" || die "Could not save original property."
+    fi
+
+    log "Saved original $PROP=$orig in $ORIG_FILE"
+
+    name="$(getprop ro.miui.ui.version.name 2>/dev/null)"
+    if [ "$name" != "V816" ]; then
+        warn "ro.miui.ui.version.name=$name, not V816. The 11 target was validated on V816."
+    fi
+
+    if [ "$current" = "$TARGET" ]; then
+        log "$PROP is already $TARGET."
+    else
+        log "Setting $PROP=$TARGET ..."
+        "$resetprop_bin" "$PROP" "$TARGET" || die "resetprop failed to set $PROP."
+        sleep 1
+        now="$(getprop "$PROP" 2>/dev/null)"
+        [ "$now" = "$TARGET" ] || die "Property did not change (now '$now')."
+        log "Property verified: $PROP=$now"
+    fi
+
+    warn "This changes a ROM version property. It can affect MIUI/HyperOS components."
+    warn "It is runtime-only; reboot restores stock, or run: sh $0 restore"
+
+    restart_poweramp
+
+    echo
+    log "Poweramp has been restarted with $PROP=$TARGET."
+    log "Play a 24-bit/192 kHz FLAC through the 3.5 mm jack, then run:"
+    log "  su -c 'sh $0 verify'"
+    log "Do not judge success from Poweramp's display alone; verify reads AudioFlinger."
+}
+
+restart_mode() {
+    restart_poweramp
+    log "Poweramp restarted."
+}
+
+capture_diagnostics() {
+    stamp="$(date +%Y%m%d_%H%M%S 2>/dev/null)"
+    [ -n "$stamp" ] || stamp="unknown"
+    CAPTURE_DIR="$CAPTURE_ROOT/GarnetPowerampHiRes_$stamp"
+
+    mkdir -p "$CAPTURE_DIR" || { warn "Cannot create $CAPTURE_DIR"; return 1; }
+
+    if ! collect_dumps; then
+        warn "Could not collect audio dumps."
+        return 1
+    fi
+
+    cp "$AF_FILE" "$CAPTURE_DIR/audio_flinger.txt" || return 1
+    cp "$AP_FILE" "$CAPTURE_DIR/audio_policy.txt" || return 1
+    cp "$AUDIO_FILE" "$CAPTURE_DIR/audio_service.txt" 2>/dev/null || true
+
+    {
+        echo "captured=$(date 2>/dev/null)"
+        echo "device=$(getprop ro.product.device 2>/dev/null)"
+        echo "model=$(getprop ro.product.model 2>/dev/null)"
+        echo "android=$(getprop ro.build.version.release 2>/dev/null)"
+        echo "sdk=$(getprop ro.build.version.sdk 2>/dev/null)"
+        echo "build=$(getprop ro.build.display.id 2>/dev/null)"
+        echo "$PROP=$(getprop "$PROP" 2>/dev/null)"
+        echo "poweramp.version=$(poweramp_version)"
+        echo "poweramp.uid=$(poweramp_uid)"
+        echo "resetprop=$(find_resetprop 2>/dev/null || echo missing)"
+    } > "$CAPTURE_DIR/device_status.txt"
+
+    if [ -r "/data/data/$PKG/files/fsp/foutp" ]; then
+        cp "/data/data/$PKG/files/fsp/foutp" "$CAPTURE_DIR/foutp" 2>/dev/null || true
+    fi
+    for f in /data/data/"$PKG"/files/fsp/foutp-athd_headset_*; do
+        [ -f "$f" ] && cp "$f" "$CAPTURE_DIR/" 2>/dev/null
+    done
+
+    pkg_uid="$(poweramp_uid)"
+    ensure_analyzer || return 1
+
+    awk -v pkg_uid="$pkg_uid" -f "$ANALYZER" "$AF_FILE" > "$CAPTURE_DIR/audio_flinger_summary.txt" 2>&1
+    rc=$?
+    echo "$rc" > "$CAPTURE_DIR/result_code.txt"
+
+    cat "$CAPTURE_DIR/audio_flinger_summary.txt"
+    echo
+    log "Capture directory: $CAPTURE_DIR"
+    log "Pull with: adb -d pull \"$CAPTURE_DIR\" ."
+
+    return 0
+}
+
+verify_mode() {
+    capture_diagnostics || return 1
+    rc="$(cat "$CAPTURE_DIR/result_code.txt" 2>/dev/null)"
+    case "$rc" in
+        0|10|11) return "$rc" ;;
+        *) return 1 ;;
+    esac
+}
+
+restore_mode() {
+    require_root
+
+    resetprop_bin="$(find_resetprop | awk 'NR==1{print; exit}')"
+    [ -n "$resetprop_bin" ] || die "resetprop not found. Enable KernelSU/Magisk root with resetprop."
+
+    ensure_workdir || die "Cannot create $WORKDIR"
+
+    if [ -f "$ORIG_FILE" ]; then
+        orig="$(cat "$ORIG_FILE" 2>/dev/null)"
+    else
+        orig="$STOCK_DEFAULT"
+    fi
+    [ -n "$orig" ] || orig="$STOCK_DEFAULT"
+
+    current="$(getprop "$PROP" 2>/dev/null)"
+    if [ "$current" = "$orig" ]; then
+        log "$PROP is already $orig."
+    else
+        log "Restoring $PROP=$orig ..."
+        "$resetprop_bin" "$PROP" "$orig" || die "resetprop failed to restore $PROP."
+        sleep 1
+        now="$(getprop "$PROP" 2>/dev/null)"
+        [ "$now" = "$orig" ] || die "Property restore did not take effect (now '$now')."
+        log "Property restored: $PROP=$now"
+    fi
+
+    restart_poweramp
+
+    log "Poweramp restarted. The ordinary Android output path should be active again."
+    log "Run 'sh $0 verify' while playing to confirm the current path."
+}
+
+MODE="${1:-inspect}"
+
+case "$MODE" in
+    inspect|status)
+        inspect_mode
+        ;;
+    apply)
+        apply_mode
+        ;;
+    restart)
+        restart_mode
+        ;;
+    verify)
+        verify_mode
+        exit $?
+        ;;
+    capture)
+        capture_diagnostics
+        exit $?
+        ;;
+    restore)
+        restore_mode
+        ;;
+    *)
+        usage
+        exit 2
+        ;;
+esac
