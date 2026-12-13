@@ -1,0 +1,2172 @@
+Supported System Usages:
+  AUDIO_USAGE_CALL_ASSISTANT
+UID Policy:
+	mObserverRegistered=True
+	Assistants UIDs: 
+		UID[0]=10165
+	Active Assistants UIDs: 
+		No UIDs present.
+	Accessibility UIDs: 
+		UID[0]=10418
+		UID[1]=10540
+		UID[2]=10405
+	Input Method Service UID=10178
+	Is RTT Enabled: False
+AudioCommandThread: 0xb400007b5be06690
+- Commands:
+   Command Time        Wait pParam
+  Last Command
+   07      002130.924  0    0xb400007c0be15380
+OutputCommandThread: 0xb400007b5be08370
+- Commands:
+   Command Time        Wait pParam
+  Last Command
+   10      002130.929  0    0x0
+
+AudioPolicyManager Dump: 0xb400007bbbe0e390
+ Primary Output I/O handle: 13
+ Phone state: AUDIO_MODE_NORMAL
+ Force use for communications: 0
+ Force use for media: 10
+ Force use for record: 0
+ Force use for dock: 9
+ Force use for system: 11
+ Force use for HDMI system audio: 0
+ Force use for encoded surround output: 0
+ Force use for vibrate ringing: 0
+ Force use for (null): 0
+ Force use for (null): 0
+ TTS output not available
+ Master mono: off
+ Communication Strategy id: 0
+ Config source: /vendor/etc/audio/sku_parrot_qssi/audio_policy_configuration.xml
+
+ Available output devices (4):
+  1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (1):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0001
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (1):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0003
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+     Encapsulation modes: 0, metadata types: 0
+     "h2w"
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0003
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0003
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  4. Port ID: 14; "Telephony Tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (1):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 16000
+         channel masks: 0x0001, 0x0003
+         AUDIO_ENCAPSULATION_TYPE_NONE
+
+ Available input devices (6):
+  1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  2. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+     Encapsulation modes: 0, metadata types: 0
+     "h2w"
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  3. Port ID: 21; "Telephony Rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 16000, 48000
+         channel masks: 0x0010
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  4. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  5. Port ID: 32; "Remote Submix In"; {AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:0}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (1):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x000c
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  6. Port ID: 23; "FM Tuner"; {AUDIO_DEVICE_IN_FM_TUNER, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x000c, 0x0010
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+         channel masks: 0x000c, 0x0010, 0x0030
+         AUDIO_ENCAPSULATION_TYPE_NONE
+
+ Hardware modules (5):
+  1. Handle: 10; "primary"
+   - Output MixPorts (12):
+      1. "primary output"; 0x0006 (AUDIO_OUTPUT_FLAG_PRIMARY|AUDIO_OUTPUT_FLAG_FAST)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_24_BIT_PACKED (0x6)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (16):
+        1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+        11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        13. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        14. "FM"; {AUDIO_DEVICE_OUT_FM, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        15. "Proxy"; {AUDIO_DEVICE_OUT_PROXY, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        16. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      2. "raw"; 0x0104 (AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_24_BIT_PACKED (0x6)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (14):
+        1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+        11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        13. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        14. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      3. "haptics output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x20000003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (14):
+        1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+        11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        13. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        14. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      4. "deep_buffer"; 0x0008 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_24_BIT_PACKED (0x6)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (15):
+        1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+        11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        13. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        14. "Proxy"; {AUDIO_DEVICE_OUT_PROXY, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        15. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 1
+       - recommendedMuteDurationMs: 0 ms
+      5. "mmap_no_irq_out"; 0x4001 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_MMAP_NOIRQ)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      6. "hifi_playback"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (2):
+        1. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+       - mixerBehaviors: 0
+      7. "direct_pcm"; 0x0001 (AUDIO_OUTPUT_FLAG_DIRECT)
+         Port Hal ID: 0
+       - Profiles (4):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+             channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          2. ""; AUDIO_FORMAT_PCM_8_24_BIT (0x4)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000, 352800, 384000
+             channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          3. ""; AUDIO_FORMAT_PCM_24_BIT_PACKED (0x6)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000, 352800, 384000
+             channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          4. ""; AUDIO_FORMAT_PCM_32_BIT (0x3)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000, 352800, 384000
+             channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (15):
+        1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+        11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        13. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        14. "Proxy"; {AUDIO_DEVICE_OUT_PROXY, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        15. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      8. "compressed_offload"; 0x20031 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_NON_BLOCKING|AUDIO_OUTPUT_FLAG_GAPLESS_OFFLOAD)
+         Port Hal ID: 0
+       - Profiles (15):
+          1. ""; AUDIO_FORMAT_MP3 (0x1000000)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          2. ""; AUDIO_FORMAT_FLAC (0x1b000000)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          3. ""; AUDIO_FORMAT_ALAC (0x1c000000)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+             channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          4. ""; AUDIO_FORMAT_APE (0x1d000000)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          5. ""; AUDIO_FORMAT_AAC_LC (0x4000002)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          6. ""; AUDIO_FORMAT_AAC_HE_V1 (0x4000010)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          7. ""; AUDIO_FORMAT_AAC_HE_V2 (0x4000100)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          8. ""; AUDIO_FORMAT_DTS (0xb000000)
+             sampling rates: 32000, 44100, 48000
+             channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          9. ""; AUDIO_FORMAT_DTS_HD (0xc000000)
+             sampling rates: 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+             channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          10. ""; AUDIO_FORMAT_WMA (0x15000000)
+              sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+              channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+              AUDIO_ENCAPSULATION_TYPE_NONE
+          11. ""; AUDIO_FORMAT_WMA_PRO (0x16000000)
+              sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000
+              channel masks: 0x0001, 0x0003, 0x000b, 0x0033, 0x0037, 0x003f, 0x013f, 0x063f
+              AUDIO_ENCAPSULATION_TYPE_NONE
+          12. ""; AUDIO_FORMAT_VORBIS (0x7000000)
+              sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+          13. ""; AUDIO_FORMAT_AAC_ADTS_LC (0x1e000002)
+              sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+          14. ""; AUDIO_FORMAT_AAC_ADTS_HE_V1 (0x1e000010)
+              sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+          15. ""; AUDIO_FORMAT_AAC_ADTS_HE_V2 (0x1e000100)
+              sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (15):
+        1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+        11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        13. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        14. "Proxy"; {AUDIO_DEVICE_OUT_PROXY, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        15. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      9. "voice_tx"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 16000, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. Port ID: 14; "Telephony Tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      10. "voip_rx"; 0x8001 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_VOIP_RX)
+          Port Hal ID: 0
+        - Profiles (1):
+           1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+              sampling rates: 8000, 16000, 32000, 48000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (14):
+         1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            "h2w"
+            Port Hal ID: 0
+         4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+         9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+            Port Hal ID: 0
+         10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+             Port Hal ID: 0
+         11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 0
+         12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 0
+         13. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 0
+         14. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 0
+        - maxOpenCount: 1; curOpenCount: 0
+        - maxActiveCount: 1; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+      11. "incall_music_uplink"; 0x80000000 (AUDIO_OUTPUT_FLAG_INCALL_MUSIC)
+          Port Hal ID: 0
+        - Profiles (1):
+           1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+              sampling rates: 8000, 16000, 48000
+              channel masks: 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (1):
+         1. Port ID: 14; "Telephony Tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        - maxOpenCount: 1; curOpenCount: 1
+        - maxActiveCount: 1; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+      12. "virtual_deep_buffer"; 0x40000000 (AUDIO_OUTPUT_FLAG_VIRTUAL_DEEP_BUFFER)
+          Port Hal ID: 0
+        - Profiles (1):
+           1. ""; AUDIO_FORMAT_PCM_24_BIT_PACKED (0x6)
+              sampling rates: 48000
+              channel masks: 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (2):
+         1. "Proxy"; {AUDIO_DEVICE_OUT_PROXY, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         2. "Multiroute"; {AUDIO_DEVICE_OUT_MULTIROUTE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        - maxOpenCount: 1; curOpenCount: 0
+        - maxActiveCount: 1; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+   - Input MixPorts (11):
+      1. "primary input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+             channel masks: 0x000c, 0x0010, 0x0030
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (8):
+        1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "BT SCO Headset Mic"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. Port ID: 21; "Telephony Rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. Port ID: 23; "FM Tuner"; {AUDIO_DEVICE_IN_FM_TUNER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. "A2DP In"; {AUDIO_DEVICE_IN_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+        8. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 2; curOpenCount: 0
+       - maxActiveCount: 2; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      2. "hotword input"; 0x0002 (AUDIO_INPUT_FLAG_HW_HOTWORD)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+             channel masks: 0x000c, 0x0010, 0x0030
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (6):
+        1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "BT SCO Headset Mic"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      3. "voip record"; 0x20000000 (AUDIO_INPUT_FLAG_VOIP_RECORD)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+             channel masks: 0x000c, 0x0030
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (8):
+        1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "BT SCO Headset Mic"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. Port ID: 21; "Telephony Rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        7. Port ID: 23; "FM Tuner"; {AUDIO_DEVICE_IN_FM_TUNER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        8. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      4. "fast input"; 0x0001 (AUDIO_INPUT_FLAG_FAST)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+             channel masks: 0x000c, 0x0010, 0x0030
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (6):
+        1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "BT SCO Headset Mic"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      5. "quad mic"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x8000000f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (6):
+        1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "BT SCO Headset Mic"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      6. "voip_tx"; 0x0020 (AUDIO_INPUT_FLAG_VOIP_TX)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 16000, 32000, 48000
+             channel masks: 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (6):
+        1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "BT SCO Headset Mic"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        3. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        4. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        5. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        6. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      7. "usb_surround_sound"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (3):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000, 176400, 192000
+             channel masks: 0x000c, 0x0010, 0x0030, 0x17000c, 0x80000007, 0x8000000f, 0x8000003f, 0x800000ff
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          2. ""; AUDIO_FORMAT_PCM_32_BIT (0x3)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000, 176400, 192000
+             channel masks: 0x17000c, 0x8000003f, 0x800000ff
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          3. ""; AUDIO_FORMAT_PCM_FLOAT (0x5)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000, 176400, 192000
+             channel masks: 0x17000c, 0x8000003f, 0x800000ff
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (2):
+        1. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      8. "record_24"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (3):
+          1. ""; AUDIO_FORMAT_PCM_8_24_BIT (0x4)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000, 192000
+             channel masks: 0x000c, 0x0010, 0x0030, 0x80000007, 0x8000000f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          2. ""; AUDIO_FORMAT_PCM_24_BIT_PACKED (0x6)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000, 192000
+             channel masks: 0x000c, 0x0010, 0x0030, 0x80000007, 0x8000000f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          3. ""; AUDIO_FORMAT_PCM_FLOAT (0x5)
+             sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000, 192000
+             channel masks: 0x000c, 0x0010, 0x0030, 0x80000007, 0x8000000f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (4):
+        1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        2. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           "h2w"
+           Port Hal ID: 0
+        3. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+        4. "A2DP In"; {AUDIO_DEVICE_IN_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_LC3
+           Port Hal ID: 0
+       - maxOpenCount: 2; curOpenCount: 0
+       - maxActiveCount: 2; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      9. "voice_rx"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 16000, 48000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. Port ID: 21; "Telephony Rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      10. "mmap_no_irq_in"; 0x0010 (AUDIO_INPUT_FLAG_MMAP_NOIRQ)
+          Port Hal ID: 0
+        - Profiles (1):
+           1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+              sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+              channel masks: 0x000c, 0x0010, 0x0030, 0x80000007
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (5):
+         1. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         2. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            "h2w"
+            Port Hal ID: 0
+         3. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         4. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         5. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        - maxOpenCount: 1; curOpenCount: 0
+        - maxActiveCount: 0; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+      11. "hifi_input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+          Port Hal ID: 0
+        - Profiles (1):
+           1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (2):
+         1. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+         2. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 0
+        - maxOpenCount: 1; curOpenCount: 0
+        - maxActiveCount: 1; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+   - Declared devices (27):
+    1. Port ID: 2; "Earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0001
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    2. Port ID: 3; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    3. Port ID: 34; "Wired Headset"; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Encapsulation modes: 0, metadata types: 0
+       "h2w"
+       Port Hal ID: 0
+     - Profiles (2):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+        2. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    4. "Wired Headphones"; {AUDIO_DEVICE_OUT_WIRED_HEADPHONE, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    5. "BT SCO"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 8000, 16000
+           channel masks: 0x0001
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    6. "BT SCO Headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 8000, 16000
+           channel masks: 0x0001
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    7. "BT SCO Car Kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 8000, 16000
+           channel masks: 0x0001
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    8. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    9. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    10. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Encoded formats: AUDIO_FORMAT_SBC, AUDIO_FORMAT_AAC, AUDIO_FORMAT_APTX, AUDIO_FORMAT_APTX_HD, AUDIO_FORMAT_LDAC, AUDIO_FORMAT_CELT, AUDIO_FORMAT_APTX_ADAPTIVE, AUDIO_FORMAT_APTX_TWSP, AUDIO_FORMAT_LC3
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x0003
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    11. "HDMI"; {AUDIO_DEVICE_OUT_HDMI, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; [dynamic channels]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 16000, 22050, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    12. "USB Device Out"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; [dynamic channels]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    13. Port ID: 14; "Telephony Tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 16000
+            channel masks: 0x0001, 0x0003
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    14. "Line"; {AUDIO_DEVICE_OUT_LINE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x0003
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    15. "FM"; {AUDIO_DEVICE_OUT_FM, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x0001, 0x0003
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    16. "Proxy"; {AUDIO_DEVICE_OUT_PROXY, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; [dynamic channels]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 16000, 22050, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    17. "USB Headset Out"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; [dynamic channels]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    18. "Multiroute"; {AUDIO_DEVICE_OUT_MULTIROUTE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 16000, 22050, 32000, 44100, 48000, 64000, 88200, 96000, 128000, 176400, 192000
+            channel masks: 0x000c
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    19. Port ID: 20; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (2):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    20. "BT SCO Headset Mic"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 16000
+            channel masks: 0x0010
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    21. Port ID: 38; "Wired Headset Mic"; {AUDIO_DEVICE_IN_WIRED_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        "h2w"
+        Port Hal ID: 0
+      - Profiles (2):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    22. Port ID: 21; "Telephony Rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (2):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 16000, 48000
+            channel masks: 0x0010
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    23. Port ID: 22; "Built-In Back Mic"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (2):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    24. "USB Device In"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    25. Port ID: 23; "FM Tuner"; {AUDIO_DEVICE_IN_FM_TUNER, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (2):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x000c, 0x0010
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000
+            channel masks: 0x000c, 0x0010, 0x0030
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    26. "A2DP In"; {AUDIO_DEVICE_IN_BLUETOOTH_A2DP, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Encoded formats: AUDIO_FORMAT_LC3
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 44100, 48000
+            channel masks: 0x000c, 0x0010
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    27. "USB Headset In"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 0
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (29):
+      1. Mix; Sink: "Earpiece"
+         Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "haptics output"
+      2. Mix; Sink: "Speaker"
+         Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "haptics output"
+      3. Mix; Sink: "Wired Headset"
+         Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "haptics output"
+      4. Mix; Sink: "Wired Headphones"
+         Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "haptics output"
+      5. Mix; Sink: "Line"
+         Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "haptics output"
+      6. Mix; Sink: "HDMI"
+         Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "haptics output"
+      7. Mix; Sink: "Proxy"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "virtual_deep_buffer"
+      8. Mix; Sink: "Multiroute"
+         Sources: "virtual_deep_buffer"
+      9. Mix; Sink: "FM"
+         Sources: "primary output"
+      10. Mix; Sink: "BT SCO"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "haptics output"
+      11. Mix; Sink: "BT SCO Headset"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "haptics output"
+      12. Mix; Sink: "BT SCO Car Kit"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "haptics output"
+      13. Mix; Sink: "USB Device Out"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "hifi_playback", "haptics output"
+      14. Mix; Sink: "USB Headset Out"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "hifi_playback", "haptics output"
+      15. Mix; Sink: "Telephony Tx"
+          Sources: "voice_tx", "incall_music_uplink"
+      16. Mix; Sink: "voice_rx"
+          Sources: "Telephony Rx"
+      17. Mix; Sink: "primary input"
+          Sources: "Built-In Mic", "Built-In Back Mic", "Wired Headset Mic", "BT SCO Headset Mic", "FM Tuner", "Telephony Rx", "A2DP In", "USB Headset In"
+      18. Mix; Sink: "hotword input"
+          Sources: "Built-In Mic", "Built-In Back Mic", "BT SCO Headset Mic", "USB Device In", "USB Headset In", "Wired Headset Mic"
+      19. Mix; Sink: "usb_surround_sound"
+          Sources: "USB Device In", "USB Headset In"
+      20. Mix; Sink: "voip record"
+          Sources: "Built-In Mic", "Built-In Back Mic", "Wired Headset Mic", "BT SCO Headset Mic", "FM Tuner", "USB Device In", "USB Headset In", "Telephony Rx"
+      21. Mix; Sink: "fast input"
+          Sources: "Built-In Mic", "Built-In Back Mic", "BT SCO Headset Mic", "USB Device In", "USB Headset In", "Wired Headset Mic"
+      22. Mix; Sink: "quad mic"
+          Sources: "Built-In Mic", "Built-In Back Mic", "BT SCO Headset Mic", "USB Device In", "USB Headset In", "Wired Headset Mic"
+      23. Mix; Sink: "voip_tx"
+          Sources: "Built-In Mic", "Built-In Back Mic", "BT SCO Headset Mic", "USB Device In", "USB Headset In", "Wired Headset Mic"
+      24. Mix; Sink: "record_24"
+          Sources: "Built-In Mic", "Built-In Back Mic", "Wired Headset Mic", "A2DP In"
+      25. Mix; Sink: "mmap_no_irq_in"
+          Sources: "Built-In Mic", "Built-In Back Mic", "Wired Headset Mic", "USB Device In", "USB Headset In"
+      26. Mix; Sink: "BT A2DP Out"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "haptics output"
+      27. Mix; Sink: "BT A2DP Headphones"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "haptics output"
+      28. Mix; Sink: "BT A2DP Speaker"
+          Sources: "primary output", "raw", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "haptics output"
+      29. Mix; Sink: "hifi_input"
+          Sources: "USB Device In", "USB Headset In"
+  2. Handle: 18; "bluetooth_qti"
+   - Output MixPorts (1):
+      1. "a2dp output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (3):
+        1. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_FORCE_AOSP
+           Port Hal ID: 0
+        2. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_FORCE_AOSP
+           Port Hal ID: 0
+        3. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_FORCE_AOSP
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+       - mixerBehaviors: 0
+   - Input MixPorts (1):
+      1. "a2dp input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 44100, 48000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "BT A2DP In"; {AUDIO_DEVICE_IN_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Declared devices (4):
+    1. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_FORCE_AOSP
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; [dynamic rates]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    2. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_FORCE_AOSP
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; [dynamic rates]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    3. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_FORCE_AOSP
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; [dynamic rates]; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    4. "BT A2DP In"; {AUDIO_DEVICE_IN_BLUETOOTH_A2DP, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 44100, 48000
+           channel masks: 0x000c, 0x0010
+           AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (4):
+      1. Mix; Sink: "BT A2DP Out"
+         Sources: "a2dp output"
+      2. Mix; Sink: "BT A2DP Headphones"
+         Sources: "a2dp output"
+      3. Mix; Sink: "BT A2DP Speaker"
+         Sources: "a2dp output"
+      4. Mix; Sink: "a2dp input"
+         Sources: "BT A2DP In"
+  3. Handle: 26; "usb"
+   - Output MixPorts (1):
+      1. "usb_accessory output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 44100
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "USB Host Out"; {AUDIO_DEVICE_OUT_USB_ACCESSORY, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Declared devices (1):
+    1. "USB Host Out"; {AUDIO_DEVICE_OUT_USB_ACCESSORY, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 44100
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (1):
+      1. Mix; Sink: "USB Host Out"
+         Sources: "usb_accessory output"
+  4. Handle: 34; "r_submix"
+   - Output MixPorts (1):
+      1. "r_submix output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "Remote Submix Out"; {AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:0}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Input MixPorts (1):
+      1. "r_submix input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x000c
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. Port ID: 32; "Remote Submix In"; {AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:0}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Declared devices (2):
+    1. "Remote Submix Out"; {AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:0}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    2. Port ID: 32; "Remote Submix In"; {AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:0}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 48000
+           channel masks: 0x000c
+           AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (2):
+      1. Mix; Sink: "Remote Submix Out"
+         Sources: "r_submix output"
+      2. Mix; Sink: "r_submix input"
+         Sources: "Remote Submix In"
+  5. Handle: 18; "bluetooth_qti"
+   - Output MixPorts (1):
+      1. "hearing aid output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 0
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 16000, 24000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "BT Hearing Aid Out"; {AUDIO_DEVICE_OUT_HEARING_AID, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 0
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Declared devices (1):
+    1. "BT Hearing Aid Out"; {AUDIO_DEVICE_OUT_HEARING_AID, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 0
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (1):
+      1. Mix; Sink: "BT Hearing Aid Out"
+         Sources: "hearing aid output"
+
+ Outputs (6):
+  1. Port ID: 1; I/O handle: 13; IOProfile name:primary output; Latency: 61; 0x0006 (AUDIO_OUTPUT_FLAG_PRIMARY|AUDIO_OUTPUT_FLAG_FAST)
+     AUDIO_FORMAT_PCM_24_BIT_PACKED; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Product Strategies (1):
+      id 5: - ActivityCount: 0, StopTime: 37450732796, 
+   - Volume Activities (14):
+      id 1: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 2: - ActivityCount: 0, StopTime: 37450732796, , Volume: -758.000, MuteCount: 00
+      id 3: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 4: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 5: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 6: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 7: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 8: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 9: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 11: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 12: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+   - AudioTrack clients (1):
+      1. Port ID: 33; Session ID: 57; uid 1000; State: Inactive
+         AUDIO_FORMAT_PCM_16_BIT; 44100; Channel mask: 0x3
+         Attributes: { Content type: AUDIO_CONTENT_TYPE_SONIFICATION Usage: AUDIO_USAGE_ASSISTANCE_SONIFICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x900 Tags:  }
+         Stream: 1; Flags: 00000004; Refcount: 0; InternalMute: No
+         DAP Primary Mix: 0x0
+  2. Port ID: 5; I/O handle: 21; IOProfile name:raw; Latency: 43; 0x0104 (AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW)
+     AUDIO_FORMAT_PCM_24_BIT_PACKED; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Volume Activities (14):
+      id 1: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 2: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 3: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 4: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 5: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 6: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 7: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 8: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 9: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 11: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 12: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+  3. Port ID: 7; I/O handle: 29; IOProfile name:haptics output; Latency: 63; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+     AUDIO_FORMAT_PCM_16_BIT; 48000; Channel mask: 0x20000003
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Volume Activities (14):
+      id 1: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 2: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 3: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 4: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 5: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 6: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 7: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 8: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 9: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 11: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 12: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+  4. Port ID: 9; I/O handle: 37; IOProfile name:deep_buffer; Latency: 109; 0x0008 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+     AUDIO_FORMAT_PCM_24_BIT_PACKED; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+     Global active count: 1
+   - Product Strategies (1):
+      id 5: - ActivityCount: 1, StopTime: 1615194886829, 
+   - Volume Activities (14):
+      id 1: - ActivityCount: 0, StopTime: 0, , Volume: -25.030, MuteCount: 00
+      id 2: - ActivityCount: 0, StopTime: 0, , Volume: -764.000, MuteCount: 00
+      id 3: - ActivityCount: 0, StopTime: 0, , Volume: -28.083, MuteCount: 00
+      id 4: - ActivityCount: 1, StopTime: 1615194886829, , Volume: -28.083, MuteCount: 00
+      id 5: - ActivityCount: 0, StopTime: 0, , Volume: -14.450, MuteCount: 00
+      id 6: - ActivityCount: 0, StopTime: 0, , Volume: -17.500, MuteCount: 00
+      id 7: - ActivityCount: 0, StopTime: 0, , Volume: -28.083, MuteCount: 00
+      id 8: - ActivityCount: 0, StopTime: 0, , Volume: -758.000, MuteCount: 00
+      id 9: - ActivityCount: 0, StopTime: 0, , Volume: -18.000, MuteCount: 00
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: -18.000, MuteCount: 00
+      id 11: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 12: - ActivityCount: 0, StopTime: 0, , Volume: -22.750, MuteCount: 00
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+   - AudioTrack clients (1):
+      1. Port ID: 59; Session ID: 225; uid 10395; State: Active
+         AUDIO_FORMAT_PCM_16_BIT; 192000; Channel mask: 0x3
+         Attributes: { Content type: AUDIO_CONTENT_TYPE_MUSIC Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x8200 Tags:  }
+         Stream: 3; Flags: 00000008; Refcount: 1; InternalMute: No
+         DAP Primary Mix: 0x0
+   - AudioTrack active (stream) clients (1):
+      id 1: Port ID: 59; Session ID: 225; uid 10395; State: Active
+            AUDIO_FORMAT_PCM_16_BIT; 192000; Channel mask: 0x3
+            Attributes: { Content type: AUDIO_CONTENT_TYPE_MUSIC Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x8200 Tags:  }
+            Stream: 3; Flags: 00000008; Refcount: 1; InternalMute: No
+            DAP Primary Mix: 0x0
+  5. Port ID: 13; I/O handle: 61; IOProfile name:voice_tx; Latency: 8; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+     AUDIO_FORMAT_PCM_16_BIT; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+     Global active count: 0
+   - Volume Activities (14):
+      id 1: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 2: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 3: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 4: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 5: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 6: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 7: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 8: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 9: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 11: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 12: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+  6. Port ID: 17; I/O handle: 77; IOProfile name:incall_music_uplink; Latency: 8; 0x80000000 (AUDIO_OUTPUT_FLAG_INCALL_MUSIC)
+     AUDIO_FORMAT_PCM_16_BIT; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+     Global active count: 0
+   - Volume Activities (14):
+      id 1: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 2: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 3: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 4: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 5: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 6: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 7: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 8: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 9: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 11: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 12: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+
+ Inputs (0):
+
+ Total Effects CPU: 0.000000 MIPS, Total Effects memory: 2 KB, Max memory used: 3 KB
+ - Effects (3):
+  1. Effect ID: 11; Attached to I/O handle: 37; Session: 0;
+     Music Effect? yes; "MiSound"; Enabled; Active
+  2. Effect ID: 19; Attached to I/O handle: 37; Session: 0;
+     Music Effect? yes; "DAP_offload"; Disabled; Active
+  3. Effect ID: 107; Attached to I/O handle: 37; Session: 225;
+     Music Effect? yes; "Volume listener for Music"; Enabled; Active
+
+ Audio Patches (6):
+  1. owner uid 1041; handle  4; af handle 12
+     [src  1] Mix Port ID: 1; I/O handle: 13;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  2. owner uid 1041; handle  6; af handle 20
+     [src  1] Mix Port ID: 5; I/O handle: 21;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  3. owner uid 1041; handle  8; af handle 28
+     [src  1] Mix Port ID: 7; I/O handle: 29;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  4. owner uid 1041; handle 10; af handle 124
+     [src  1] Mix Port ID: 9; I/O handle: 37;
+     [sink 1] Device Port ID: 34; {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+  5. owner uid 1041; handle 15; af handle 44
+     [src  1] Mix Port ID: 13; I/O handle: 61;
+     [sink 1] Device Port ID: 14; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+  6. owner uid 1041; handle 18; af handle 52
+     [src  1] Mix Port ID: 17; I/O handle: 77;
+     [sink 1] Device Port ID: 14; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+
+ Audio Policy Mix:
+
+ Audio sources (0):
+ AllowedCapturePolicies:
+   - uid=10523 flag_mask=0
+ Preferred mixer audio configuration:
+
+Policy Engine dump:
+  Product Strategies dump:
+    -STRATEGY_PHONE (id: 0)
+      Selected Device: {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 1 stream: AUDIO_STREAM_VOICE_CALL
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 8 stream: AUDIO_STREAM_BLUETOOTH_SCO
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_BLUETOOTH_SCO Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 8 stream: AUDIO_STREAM_BLUETOOTH_SCO
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x4 Tags:  }
+
+    -STRATEGY_SONIFICATION (id: 1)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 3 stream: AUDIO_STREAM_RING
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 6 stream: AUDIO_STREAM_ALARM
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ALARM Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_ENFORCED_AUDIBLE (id: 2)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 9 stream: AUDIO_STREAM_ENFORCED_AUDIBLE
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x1 Tags:  }
+
+    -STRATEGY_ACCESSIBILITY (id: 3)
+      Selected Device: {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 12 stream: AUDIO_STREAM_ACCESSIBILITY
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_SONIFICATION_RESPECTFUL (id: 4)
+      Selected Device: {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 7 stream: AUDIO_STREAM_NOTIFICATION
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 7 stream: AUDIO_STREAM_NOTIFICATION
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_COMMUNICATION_REQUEST Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 7 stream: AUDIO_STREAM_NOTIFICATION
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_COMMUNICATION_INSTANT Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 7 stream: AUDIO_STREAM_NOTIFICATION
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_COMMUNICATION_DELAYED Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 7 stream: AUDIO_STREAM_NOTIFICATION
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_EVENT Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_MEDIA (id: 5)
+      Selected Device: {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 5 stream: AUDIO_STREAM_ASSISTANT
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_SPEECH Usage: AUDIO_USAGE_ASSISTANT Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_GAME Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANT Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Any }
+       Group: 2 stream: AUDIO_STREAM_SYSTEM
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_SONIFICATION Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_DTMF (id: 6)
+      Selected Device: {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 10 stream: AUDIO_STREAM_DTMF
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_TRANSMITTED_THROUGH_SPEAKER (id: 7)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 11 stream: AUDIO_STREAM_TTS
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x8 Tags:  }
+
+    -STRATEGY_REROUTING (id: 9)
+      Selected Device: {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:}
+       Group: 13 stream: AUDIO_STREAM_REROUTING
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VIRTUAL_SOURCE Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags: reserved_internal_strategy }
+
+    -STRATEGY_PATCH (id: 10)
+      Selected Device: {Empty device types, @:}
+       Group: 14 stream: AUDIO_STREAM_PATCH
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags: reserved_internal_strategy }
+
+  Device role per product strategy dump:
+
+  Device role per capture preset dump:
+
+  Volume Groups dump:
+    -voice_call (id: 1)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_VOICE_CALL(0)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -4200),  ( 33, -2800),  ( 66, -1400),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -2400),  ( 33, -1600),  ( 66,  -800),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -3500),  ( 10, -3000),  ( 18, -2500),  ( 27, -2000),  ( 36, -1700),  ( 45, -1400),  ( 54, -1100),  ( 63,  -800),  ( 72,  -600),  ( 81,  -400),  ( 90,  -200),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  0, -4200),  ( 33, -2800),  ( 66, -1400),  (100,     0) }
+       DEVICE_CATEGORY_USB : { (  0, -4200),  ( 33, -2800),  ( 66, -1400),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          01         11         0001 : 10, 0002 : 11, 0004 : 05, 0008 : 11, 0010 : 08, 0020 : 08, 0080 : 11, 20000 : 06, 40000000 : 08, 
+
+
+    -system (id: 2)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_SYSTEM(1)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_SONIFICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -6300),  ( 33, -3954),  ( 66, -1829),  (100,  -135) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_HEADSET_CE : { (  1, -6450),  ( 33, -4150),  ( 73, -2350),  (100, -1150) }
+       DEVICE_CATEGORY_A2DP : { (  1, -6400),  ( 33, -3950),  ( 66, -1800),  (100,     0) }
+       DEVICE_CATEGORY_A2DP_CE : { (  1, -6450),  ( 33, -4300),  ( 73, -2500),  (100, -1150) }
+       DEVICE_CATEGORY_USB : { (  1, -6400),  ( 33, -3950),  ( 66, -1800),  (100,     0) }
+       DEVICE_CATEGORY_USB_CE : { (  1, -6450),  ( 33, -4300),  ( 73, -2500),  (100, -1150) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0001 : 00, 0002 : 00, 0004 : 00, 0008 : 00, 0010 : 00, 0080 : 00, 20000 : 00, 2000000 : 00, 20000000 : 00, 40000000 : 00, 
+
+
+    -ring (id: 3)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_RING(2)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -2970),  ( 33, -2010),  ( 66, -1020),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_USB : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0001 : 05, 0002 : 10, 0004 : 15, 0008 : 05, 0010 : 11, 0080 : 10, 20000 : 01, 2000000 : 13, 20000000 : 05, 40000000 : 05, 
+
+
+    -music (id: 4)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_MUSIC(3)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_GAME Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANT Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Any }
+       DEVICE_CATEGORY_HEADSET : { (  1, -6450),  ( 13, -5200),  ( 20, -4550),  ( 27, -4150),  ( 33, -3750),  ( 40, -3350),  ( 47, -2950),  ( 53, -2650),  ( 60, -2310),  ( 66, -1910),  ( 73, -1530),  ( 80, -1180),  ( 87,  -770),  ( 93,  -460),  (100,  -110) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -75800),  (  1, -7317),  (  2, -6450),  (  7, -5230),  ( 13, -4630),  ( 20, -4100),  ( 27, -3600),  ( 33, -3470),  ( 40, -3150),  ( 47, -2770),  ( 53, -2560),  ( 60, -2350),  ( 66, -2170),  ( 73, -1960),  ( 80, -1750),  ( 87, -1575),  ( 93, -1425),  (100, -1350),  (109, -1125),  (116,  -950),  (122,  -740),  (130,  -600),  (137,  -350),  (143,  -200),  (150,   -30) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_HEADSET_CE : { (  1, -6700),  ( 13, -5700),  ( 20, -5100),  ( 27, -4550),  ( 33, -4100),  ( 40, -3600),  ( 47, -3100),  ( 53, -2750),  ( 60, -2350),  ( 66, -2140),  ( 73, -1800),  ( 80, -1450),  ( 87, -1100),  ( 93,  -850),  (100,  -650) }
+       DEVICE_CATEGORY_A2DP : { (  1, -4900),  ( 13, -4000),  ( 20, -3500),  ( 27, -3100),  ( 33, -2700),  ( 40, -2300),  ( 47, -2000),  ( 53, -1700),  ( 60, -1400),  ( 66, -1100),  ( 73,  -850),  ( 80,  -600),  ( 87,  -400),  ( 93,  -200),  (100,     0) }
+       DEVICE_CATEGORY_A2DP_CE : { (  1, -5050),  ( 13, -4500),  ( 20, -4150),  ( 27, -3750),  ( 33, -3450),  ( 40, -3100),  ( 47, -2700),  ( 53, -2400),  ( 60, -2100),  ( 66, -1900),  ( 73, -1500),  ( 80, -1150),  ( 87,  -830),  ( 93,  -630),  (100,  -430) }
+       DEVICE_CATEGORY_USB : { (  1, -6450),  ( 13, -5200),  ( 20, -4550),  ( 27, -4150),  ( 33, -3750),  ( 40, -3510),  ( 47, -3040),  ( 53, -2710),  ( 60, -2310),  ( 66, -1910),  ( 73, -1530),  ( 80, -1180),  ( 87,  -770),  ( 93,  -460),  (100,  -110) }
+       DEVICE_CATEGORY_USB_CE : { (  1, -6000),  ( 33, -3600),  ( 73, -1530),  (100,  -420) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         150         0001 : 129, 0002 : 100, 0004 : 79, 0008 : 82, 0010 : 140, 0080 : 100, 8000 : 116, 20000 : 63, 2000000 : 00, 4000000 : 72, 20000000 : 100, 40000000 : 100, 
+
+
+    -assistant (id: 5)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ASSISTANT(11)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_SPEECH Usage: AUDIO_USAGE_ASSISTANT Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_USB : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0002 : 09, 40000000 : 10, 
+
+
+    -alarm (id: 6)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ALARM(4)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ALARM Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -2970),  ( 33, -2010),  ( 66, -1020),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  0, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_USB : { (  0, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          01         15         0001 : 13, 0002 : 11, 40000000 : 12, 
+
+
+    -notification (id: 7)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_NOTIFICATION(5)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_COMMUNICATION_REQUEST Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_COMMUNICATION_INSTANT Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_COMMUNICATION_DELAYED Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_EVENT Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -2970),  ( 33, -2010),  ( 66, -1020),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_USB : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0001 : 05, 0002 : 10, 0004 : 15, 0008 : 05, 0010 : 11, 0080 : 10, 20000 : 01, 2000000 : 13, 20000000 : 05, 40000000 : 05, 
+
+
+    -bluetooth_sco (id: 8)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_BLUETOOTH_SCO(6)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_BLUETOOTH_SCO Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x4 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0,  -420),  ( 33,  -280),  ( 66,  -140),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -2400),  ( 33, -1600),  ( 66,  -800),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -4200),  ( 33, -2800),  ( 66, -1400),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0,  -420),  ( 33,  -280),  ( 66,  -140),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  0,  -420),  ( 33,  -280),  ( 66,  -140),  (100,     0) }
+       DEVICE_CATEGORY_USB : { (  0,  -420),  ( 33,  -280),  ( 66,  -140),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          01         15         40000000 : 00, 
+
+
+    -enforced_audible (id: 9)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ENFORCED_AUDIBLE(7)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x1 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+       DEVICE_CATEGORY_USB : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         07         0001 : 07, 0002 : 07, 0004 : 07, 0008 : 07, 0010 : 07, 0080 : 07, 20000 : 07, 2000000 : 07, 20000000 : 07, 40000000 : 07, 
+
+
+    -dtmf (id: 10)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_DTMF(8)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+       DEVICE_CATEGORY_USB : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0001 : 05, 0002 : 10, 0004 : 15, 0008 : 05, 0010 : 11, 0080 : 10, 20000 : 01, 2000000 : 13, 20000000 : 05, 40000000 : 05, 
+
+
+    -tts (id: 11)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_TTS(9)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x8 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_SPEAKER : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_A2DP : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_USB : { (  0, -9600),  (100, -9600) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0001 : 13, 0002 : 08, 0004 : 06, 0008 : 08, 0010 : 14, 0080 : 10, 8000 : 12, 20000 : 06, 2000000 : 00, 4000000 : 07, 20000000 : 10, 40000000 : 10, 
+
+
+    -accessibility (id: 12)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ACCESSIBILITY(10)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+       DEVICE_CATEGORY_A2DP : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_USB : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          01         15         0001 : 13, 0002 : 10, 0004 : 08, 0008 : 09, 0010 : 14, 0080 : 10, 8000 : 12, 20000 : 07, 2000000 : 01, 4000000 : 08, 20000000 : 10, 40000000 : 10, 
+
+
+    -AUDIO_STREAM_REROUTING (id: 13)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_REROUTING(12)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VIRTUAL_SOURCE Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags: reserved_internal_strategy }
+       DEVICE_CATEGORY_HEADSET : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0,     0),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         01         40000000 : 00, 
+
+
+    -AUDIO_STREAM_PATCH (id: 14)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_PATCH(13)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags: reserved_internal_strategy }
+       DEVICE_CATEGORY_HEADSET : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0,     0),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         01         40000000 : 00, 
+
+
+Xiaomi Audio dump:
+
+Absolute volume devices with driving streams:
+   - device type: 0x20000002, driving stream 4
+   - device type: 0x20000000, driving stream 4
+   - device type: 0x20000001, driving stream 4
+   - device type: 0x8000000, driving stream 4
+
+Mmap policy:
+ - DEFAULT: {AudioDeviceDescription{type: IN_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: analog}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: IN_MICROPHONE, connection: }:AUTO AudioDeviceDescription{type: IN_MICROPHONE_BACK, connection: }:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: analog}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: OUT_HEADPHONE, connection: analog}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: analog}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: }:AUTO AudioDeviceDescription{type: OUT_SPEAKER_EARPIECE, connection: }:AUTO }
+ - EXCLUSIVE: {AudioDeviceDescription{type: IN_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: analog}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: IN_MICROPHONE, connection: }:AUTO AudioDeviceDescription{type: IN_MICROPHONE_BACK, connection: }:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: analog}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: OUT_HEADPHONE, connection: analog}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: analog}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: }:AUTO AudioDeviceDescription{type: OUT_SPEAKER_EARPIECE, connection: }:AUTO }
+audioConnectionDump: 12-13 11:19:00.831 setDeviceConnectionStateInt() device: 0x20000004, state 0, address  name multi-route format 0x0, avaOut 0x10007, avaIn 0x800021D4
+audioPlayDump: 12-13 10:44:52.927 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_SONIFICATION Usage: AUDIO_USAGE_ASSISTANCE_SONIFICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x900 Tags:  } stream=AUDIO_STREAM_SYSTEM session 57 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 44100format 0x1 channel mask 0x3 flags 0x4 stream AUDIO_STREAM_SYSTEM uid 1000
+audioPlayDump: 12-13 10:44:52.934 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_SONIFICATION Usage: AUDIO_USAGE_ASSISTANCE_SONIFICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x900 Tags:  } stream=AUDIO_STREAM_SYSTEM session 57 output 13 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_SPEAKER, @:} sampling rate 44100format 0x1 channel mask 0x3 flags 0x4 stream AUDIO_STREAM_SYSTEM uid 1000
+audioPlayDump: 12-13 10:44:52.950 startOutput() output 13, stream 1, session 57, portId 33, appname com.android.systemui uid 1000
+audioPlayDump: 12-13 10:44:53.651 stopOutput() output 13, stream 1, session 57 portId 33 [uid=1000]
+audioPlayDump: 12-13 10:47:44.376 closeOutput() (85) closingOutputWasActive=0
+audioPlayDump: 12-13 10:47:44.385 closeOutput() (93) closingOutputWasActive=0
+audioPlayDump: 12-13 10:47:44.391 closeOutput() (101) closingOutputWasActive=0
+audioPlayDump: 12-13 10:47:49.032 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 169 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 192000format 0x6 channel mask 0x3 flags 0x9 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 10:47:49.032 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 169 output 37 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 192000format 0x6 channel mask 0x3 flags 0x8 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 10:47:54.255 startOutput() output 37, stream 3, session 169, portId 40, appname com.maxmpz.audioplayer uid 10523
+audioPlayDump: 12-13 10:49:33.659 stopOutput() output 37, stream 3, session 169 portId 40 [uid=10523]
+audioPlayDump: 12-13 10:49:33.734 releaseOutput() output 37, stream 3, session 169 [uid=10523]
+audioPlayDump: 12-13 10:49:35.145 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 177 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 192000format 0x6 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 10:49:35.176 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 177 output 109 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 192000format 0x6 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 10:49:40.923 startOutput() output 109, stream 3, session 177, portId 42, appname com.maxmpz.audioplayer uid 10523
+audioPlayDump: 12-13 11:00:24.712 stopOutput() output 109, stream 3, session 177 portId 42 [uid=10523]
+audioPlayDump: 12-13 11:00:24.807 startOutput() output 109, stream 3, session 177, portId 42, appname com.maxmpz.audioplayer uid 10523
+audioPlayDump: 12-13 11:02:46.298 stopOutput() output 109, stream 3, session 177 portId 42 [uid=10523]
+audioPlayDump: 12-13 11:02:46.364 releaseOutput() output 109, stream 3, session 177 [uid=10523]
+audioPlayDump: 12-13 11:02:46.364 closeOutput() (109) closingOutputWasActive=0
+audioPlayDump: 12-13 11:02:56.248 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 192000format 0x6 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:02:56.259 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 117 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 192000format 0x6 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:02:59.018 startOutput() output 117, stream 3, session 201, portId 45, appname com.maxmpz.audioplayer uid 10523
+audioPlayDump: 12-13 11:04:29.383 stopOutput() output 117, stream 3, session 201 portId 45 [uid=10523]
+audioPlayDump: 12-13 11:04:29.456 releaseOutput() output 117, stream 3, session 201 [uid=10523]
+audioPlayDump: 12-13 11:04:29.456 closeOutput() (117) closingOutputWasActive=0
+audioPlayDump: 12-13 11:04:29.724 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 192000format 0x4 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:04:29.741 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 125 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 192000format 0x4 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:04:29.777 startOutput() output 125, stream 3, session 201, portId 48, appname com.maxmpz.audioplayer uid 10523
+audioPlayDump: 12-13 11:05:02.555 stopOutput() output 125, stream 3, session 201 portId 48 [uid=10523]
+audioPlayDump: 12-13 11:05:02.617 releaseOutput() output 125, stream 3, session 201 [uid=10523]
+audioPlayDump: 12-13 11:05:02.617 closeOutput() (125) closingOutputWasActive=0
+audioPlayDump: 12-13 11:05:02.719 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 192000format 0x4 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:05:02.757 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 133 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 192000format 0x4 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:05:02.813 startOutput() output 133, stream 3, session 201, portId 51, appname com.maxmpz.audioplayer uid 10523
+audioPlayDump: 12-13 11:05:04.388 stopOutput() output 133, stream 3, session 201 portId 51 [uid=10523]
+audioPlayDump: 12-13 11:05:04.438 releaseOutput() output 133, stream 3, session 201 [uid=10523]
+audioPlayDump: 12-13 11:05:04.438 closeOutput() (133) closingOutputWasActive=0
+audioPlayDump: 12-13 11:05:04.608 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 192000format 0x4 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:05:04.617 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  } stream=AUDIO_STREAM_MUSIC session 201 output 141 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 192000format 0x4 channel mask 0x3 flags 0x1 stream AUDIO_STREAM_MUSIC uid 10523
+audioPlayDump: 12-13 11:05:04.638 startOutput() output 141, stream 3, session 201, portId 54, appname com.maxmpz.audioplayer uid 10523
+audioPlayDump: 12-13 11:11:08.414 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_MUSIC Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x200 Tags:  } stream=AUDIO_STREAM_MUSIC session 209 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 44100format 0x5 channel mask 0x1 flags 0x8 stream AUDIO_STREAM_MUSIC uid 10170
+audioPlayDump: 12-13 11:11:08.414 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_MUSIC Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x200 Tags:  } stream=AUDIO_STREAM_MUSIC session 209 output 37 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 44100format 0x5 channel mask 0x1 flags 0x8 stream AUDIO_STREAM_MUSIC uid 10170
+audioPlayDump: 12-13 11:11:08.453 startOutput() output 37, stream 3, session 209, portId 56, appname com.android.chrome uid 10170
+audioPlayDump: 12-13 11:11:12.581 stopOutput() output 37, stream 3, session 209 portId 56 [uid=10170]
+audioPlayDump: 12-13 11:11:17.331 releaseOutput() output 37, stream 3, session 209 [uid=10170]
+audioPlayDump: 12-13 11:19:02.036 stopOutput() output 141, stream 3, session 201 portId 54 [uid=10523]
+audioPlayDump: 12-13 11:19:06.861 releaseOutput() output 141, stream 3, session 201 [uid=10523]
+audioPlayDump: 12-13 11:19:06.861 closeOutput() (141) closingOutputWasActive=0
+audioPlayDump: 12-13 11:19:48.193 getOutputForAttrInt()+ attributes={ Content type: AUDIO_CONTENT_TYPE_MUSIC Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x8200 Tags:  } stream=AUDIO_STREAM_MUSIC session 225 output 0 selectedDeviceId 0 device AUDIO_DEVICE_NONE sampling rate 192000format 0x1 channel mask 0x3 flags 0x8 stream AUDIO_STREAM_MUSIC uid 10395
+audioPlayDump: 12-13 11:19:48.195 getOutputForAttrInt()- attributes={ Content type: AUDIO_CONTENT_TYPE_MUSIC Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x8200 Tags:  } stream=AUDIO_STREAM_MUSIC session 225 output 37 selectedDeviceId 0 device {AUDIO_DEVICE_OUT_WIRED_HEADSET, @:} sampling rate 192000format 0x1 channel mask 0x3 flags 0x8 stream AUDIO_STREAM_MUSIC uid 10395
+audioPlayDump: 12-13 11:19:48.239 startOutput() output 37, stream 3, session 225, portId 59, appname com.foobar2000.foobar2000 uid 10395
+audioRecordDump: 12-13 11:11:29.573 releaseInput input 94 session 217 [uid=10327]
+
+CEVolumeStateDump:
+IsCeRegion:true
+mIsHeadsetCE:true
+mIsUsbCE:true
+mIsA2dpCE:true
+mIsUsbDevice:true
+Allow playback capture log:
+  Package manager errors: 0
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.qualcomm.qti.xrvd.service
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.dynsystem
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.daemon
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.systemui
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.cotaservice
+  - uid= 1000, allowPlaybackCapture=true , packageName=android
+  - uid= 1000, allowPlaybackCapture=true , packageName=miui.systemui.plugin
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.providers.settings
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.qualcomm.qti.services.systemhelper
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.cit
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.settings
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.touchassistant
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.inputdevices
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.misightservice
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.screenrecorder
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.joyose
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.DeviceAsWebcam
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.trustservice
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.aod
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.bsp.catchlog
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.mtb
+  - uid= 1000, allowPlaybackCapture=true , packageName=vendor.qti.frameworks.utils
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.bugreport
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.face
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.aiasst.vision
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.powerkeeper
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.audiomonitor
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.keychain
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.securitycenter
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.misettings
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.mirror
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.notification
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.server.telecom
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.touchservice
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.qr
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.barrage
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.xiaomi.mi_connect_service
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.miui.securitycore
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.location.fused
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.localtransport
+  - uid= 1000, allowPlaybackCapture=true , packageName=com.android.provision
+  - uid=10170, allowPlaybackCapture=true , packageName=com.android.chrome
+  - uid=10395, allowPlaybackCapture=true , packageName=com.foobar2000.foobar2000
+  - uid=10523, allowPlaybackCapture=true , packageName=com.maxmpz.audioplayer
+Spatializer no supportted on this device
+
+IAudioPolicyService binder call profile
+2 setDeviceConnectionState n=2 ave=100.39 std=87.0586 min=38.8299 max=161.949
+3 getDeviceConnectionState n=22 ave=0.51725 std=0.627647 min=0.096041 max=2.48078
+6 setForceUse n=13 ave=3.5185 std=8.26276 min=0.058175 max=30.0561
+8 getOutput n=18 ave=1.1356 std=0.804995 min=0.241144 max=2.33312
+17 setDeviceAbsoluteVolumeEnabled n=4 ave=0.165428 std=0.0267394 min=0.132395 max=0.197186
+18 initStreamVolume n=11 ave=0.0672146 std=0.0258189 min=0.032656 max=0.124321
+19 setStreamVolumeIndex n=782 ave=1.00481 std=1.0754 min=0.173801 max=18.2796
+20 getStreamVolumeIndex n=1 ave=0.051561 min=0.051561 max=0.051561
+21 setVolumeIndexForAttributes n=146 ave=0.680979 std=0.310351 min=0.110728 max=2.35719
+23 getMaxVolumeIndexForAttributes n=17 ave=0.0498576 std=0.0426169 min=0.021404 max=0.201145
+24 getMinVolumeIndexForAttributes n=17 ave=0.054643 std=0.0878932 min=0.015832 max=0.393019
+26 getDevicesForAttributes n=107 ave=1.23766 std=4.28403 min=0.098227 max=33.0986
+32 isStreamActive n=48 ave=0.778806 std=1.61654 min=0.046822 max=7.84187
+40 setSupportedSystemUsages n=1 ave=0.0413 min=0.0413 max=0.0413
+41 setAllowedCapturePolicy n=3 ave=0.196075 std=0.270783 min=0.039634 max=0.508748
+44 listAudioPorts n=512 ave=3.56146 std=10.0946 min=0.01755 max=118.992
+46 getAudioPort n=2 ave=2.64174 std=3.53491 min=0.142185 max=5.1413
+49 listAudioPatches n=500 ave=2.69915 std=10.8192 min=0.028123 max=117.796
+51 registerClient n=31 ave=0.137214 std=0.0669505 min=0.051196 max=0.322134
+52 setAudioPortCallbacksEnabled n=54 ave=0.0619218 std=0.0568496 min=0.008905 max=0.316197
+53 setAudioVolumeGroupCallbacksEnabled n=31 ave=0.0492624 std=0.0423117 min=0.008332 max=0.222758
+57 registerPolicyMixes n=2 ave=0.0568735 std=0.0427934 min=0.026614 max=0.087133
+66 setMasterMono n=4 ave=1.22857 std=2.37775 min=0.018749 max=4.7951
+68 getStreamVolumeDB n=17 ave=0.10055 std=0.0218697 min=0.070779 max=0.150467
+73 setAssistantServicesUids n=3 ave=1.0487 std=1.73782 min=0.044217 max=3.05536
+74 setActiveAssistantServicesUids n=2 ave=0.024139 std=0.0171261 min=0.012029 max=0.036249
+75 setA11yServicesUids n=24 ave=0.0827264 std=0.0405079 min=0.038697 max=0.18854
+76 setCurrentImeUid n=1 ave=0.078592 min=0.078592 max=0.078592
+77 isHapticPlaybackSupported n=1 ave=0.064477 min=0.064477 max=0.064477
+80 80 n=1 ave=1.94479 min=1.94479 max=1.94479
+81 81 n=1 ave=0.228748 min=0.228748 max=0.228748
+86 listAudioProductStrategies n=16 ave=0.36963 std=0.67649 min=0.094008 max=2.875
+87 getProductStrategyFromAudioAttributes n=4 ave=1.18208 std=2.08382 min=0.063176 max=4.30593
+88 listAudioVolumeGroups n=1 ave=0.397291 min=0.397291 max=0.397291
+90 setRttEnabled n=2 ave=0.010181 std=0.000478004 min=0.009843 max=0.010519
+91 isCallScreenModeSupported n=1 ave=0.022395 min=0.022395 max=0.022395
+101 registerSoundTriggerCaptureStateListener n=1 ave=0.106664 min=0.106664 max=0.106664
+110 setPreferredMixerAttributes n=2 ave=2.61302 std=3.47675 min=0.154583 max=5.07146
+112 clearPreferredMixerAttributes n=6 ave=0.759755 std=1.44598 min=0.132393 max=3.71078
+113 getPermissionController n=1 ave=0.086614 min=0.086614 max=0.086614
+114 getMmapPolicyInfos n=4 ave=0.271366 std=0.435025 min=0.024686 max=0.923071
+115 getMmapPolicyForDevice n=2 ave=0.0397125 std=0.0162415 min=0.028228 max=0.051197
+116 116 n=1 ave=0.068696 min=0.068696 max=0.068696
+1598311760 dump n=4 ave=40.0141 std=11.5067 min=28.7381 max=56.0264
