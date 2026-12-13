@@ -1,0 +1,1195 @@
+Start begin: 12-13 10:44:25.832
+Start end:   12-13 10:44:33.179
+Now:         12-13 10:48:39.931
+Notification Clients:
+   pid    uid  name
+  1618   1041  audioserver
+  2824   1000  android.uid.system
+  4262  10222  android.uid.qtiphone
+  4455   1000  android.uid.system
+  6363   1002  android.uid.bluetooth
+  8336   1000  android.uid.system
+ 13084  10295  org.telegram.messenger.web
+ 17192  10157  com.android.camera
+ 21565  10523  com.maxmpz.audioplayer
+Global session refs:
+  session  cnt     pid    uid  name
+       57    1    4455   1000  android.uid.system
+      169    1   21565  10523  com.maxmpz.audioplayer
+      169    1    1618   1041  audioserver
+Hardware status: 0
+Vibrator infos(size=1):
+  - AudioVibratorInfo{id: 0, resonantFrequency: nan, qFactor: nan, maxAmplitude: nan}
+Bluetooth latency modes are enabled
+
+ ## BEGIN thread dump 
+
+Output thread 0xb400007d38b145d0, name AudioOut_D, tid 2438, type 0 (MIXER):
+  I/O handle: 13
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 192
+  HAL format: 0x6 (AUDIO_FORMAT_PCM_24_BIT_PACKED)
+  HAL buffer size: 1152 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=217 disc=1 cold=0 nRdy=0 err=6 rate=0.999934 jitterMs(ave=0.000640969 std=0.453661 min=-0.742031 max=5.6987) localSR(47973, 3.51674e-06) correctedJitterMs(ave=0.00373903 std=0.0321264 min=-0.100521 max=0.227917)
+  Timestamp corrected: no
+  Last write occurred (msecs): 223216
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 960
+  Total writes: 122
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=2000000000
+  AudioStreamOut: 0xb400007c1be0d090 flags 0x6 (AUDIO_OUTPUT_FLAG_PRIMARY|AUDIO_OUTPUT_FLAG_FAST)
+  Frames written: 117120
+  Suspended frames: 0
+  PipeSink frames written: 117120
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 55 
+  Master mono: off
+  Master balance: 0.000000 (0.000000)
+  FastMixer thread 0xb400007d38a6f3b0 tid=2437  FastMixer command=COLD_IDLE writeSequence=1222 framesWritten=117312
+            numTracks=1 writeErrors=0 underruns=1 overruns=37
+            sampleRate=48000 frameCount=192 measuredWarmup=172 ms, warmupCycles=6
+            mixPeriod=4.00 ms latency=21.00 ms
+  FastMixer Timestamp stats: n=605 disc=0 cold=0 nRdy=0 err=0 rate=0.99988 jitterMs(ave=0.000327852 std=0.48261 min=-3.33281 max=9.28088) localSR(47952.9, 1.60872e-05) correctedJitterMs(ave=0.00222518 std=0.0241703 min=-0.0742183 max=0.254583)
+  Simple moving statistics over last 2.4 seconds:
+    wall clock time in ms per mix cycle:
+      mean=3.81 min=0.54 max=13.31 stddev=0.89
+    raw CPU load in us per mix cycle:
+      mean=252 min=0 max=589 stddev=73
+  Fast tracks: sMaxFastTracks=8 activeMask=0x1
+  Index Active Full Partial Empty  Recent Ready    Written
+      0    yes  605       0     0    full  1152     115968
+      1     no    0       0     0    full     0          0
+      2     no    0       0     0    full     0          0
+      3     no    0       0     0    full     0          0
+      4     no    0       0     0    full     0          0
+      5     no    0       0     0    full     0          0
+      6     no    0       0     0    full     0          0
+      7     no    0       0     0    full     0          0
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  1 Tracks of which 0 are active
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+       S     55     no    4455/   1000      57      33 S  0x600 00000001 00000003  44100  1   d  4  -inf    -6    -6     0         -inf       true 00004CB5  19637       0 f         0        0      false        false   60.12 k
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-13 10:44:27.781 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   12-13 10:44:52.952 AT::add       (0xb400007c2be0b340)    S     55     no    4455/   1000      57      33 A  0x000 00000001 00000003  44100  1   d  4  -inf    -6    -6     0         -inf       true 00000000  19637   19637 F         0        0      false        false       new
+   12-13 10:44:53.651 AT::remove    (0xb400007c2be0b340)    S     55     no    4455/   1000      57      33 S  0x600 00000001 00000003  44100  1   d  4  -inf    -6    -6     0         -inf       true 00004CB5  19637       0 f         0        0      false        false   60.12 k
+   12-13 10:44:55.559 threadLoop_standby: framesWritten:117120  suspendedFrames:0  monoPipeWritten:117120  monoPipeLeft:960
+   12-13 10:44:55.559 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 117120  time: 39338567014), ([2]  position: 114960  time: 39355006337), ([3]  position: 117120  time: 39338567014), ([4]  position: 114576  time: 39346935660)
+
+Output thread 0xb400007d38a1e5d0, name AudioOut_15, tid 2462, type 0 (MIXER):
+  I/O handle: 21
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 144
+  HAL format: 0x6 (AUDIO_FORMAT_PCM_24_BIT_PACKED)
+  HAL buffer size: 864 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 864
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=2000000000
+  AudioStreamOut: 0xb400007c1be0a090 flags 0x104 (AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW)
+  Frames written: 0
+  Suspended frames: 0
+  PipeSink frames written: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (0.000000)
+  FastMixer thread 0xb400007d3891d3b0 tid=2461  FastMixer command=COLD_IDLE writeSequence=0 framesWritten=0
+            numTracks=0 writeErrors=0 underruns=0 overruns=0
+            sampleRate=0 frameCount=0 measuredWarmup=0 ms, warmupCycles=0
+            mixPeriod=nan ms latency=0.00 ms
+  FastMixer Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  No FastMixer statistics available currently
+  Fast tracks: sMaxFastTracks=8 activeMask=0
+  Index Active Full Partial Empty  Recent Ready    Written
+      0     no    0       0     0    full     0          0
+      1     no    0       0     0    full     0          0
+      2     no    0       0     0    full     0          0
+      3     no    0       0     0    full     0          0
+      4     no    0       0     0    full     0          0
+      5     no    0       0     0    full     0          0
+      6     no    0       0     0    full     0          0
+      7     no    0       0     0    full     0          0
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-13 10:44:27.793 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+
+Output thread 0xb400007d3889f5d0, name AudioOut_1D, tid 2471, type 0 (MIXER):
+  I/O handle: 29
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 192
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 1152 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Processing frame size: 12 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Haptic channel mask: 0x20000000 (haptic-A)
+  Normal frame count: 960
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=2000000000
+  AudioStreamOut: 0xb400007c1be0a150 flags 0 (AUDIO_OUTPUT_FLAG_NONE)
+  Frames written: 0
+  Suspended frames: 0
+  PipeSink frames written: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (0.000000)
+  FastMixer thread 0xb400007d387e43b0 tid=2470  FastMixer command=COLD_IDLE writeSequence=0 framesWritten=0
+            numTracks=0 writeErrors=0 underruns=0 overruns=0
+            sampleRate=0 frameCount=0 measuredWarmup=0 ms, warmupCycles=0
+            mixPeriod=nan ms latency=0.00 ms
+  FastMixer Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  No FastMixer statistics available currently
+  Fast tracks: sMaxFastTracks=8 activeMask=0
+  Index Active Full Partial Empty  Recent Ready    Written
+      0     no    0       0     0    full     0          0
+      1     no    0       0     0    full     0          0
+      2     no    0       0     0    full     0          0
+      3     no    0       0     0    full     0          0
+      4     no    0       0     0    full     0          0
+      5     no    0       0     0    full     0          0
+      6     no    0       0     0    full     0          0
+      7     no    0       0     0    full     0          0
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-13 10:44:27.813 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+
+Output thread 0xb400007d386265d0, name AudioOut_25, tid 2488, type 0 (MIXER):
+  I/O handle: 37
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 1920
+  HAL format: 0x6 (AUDIO_FORMAT_PCM_24_BIT_PACKED)
+  HAL buffer size: 11520 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x6 (AUDIO_FORMAT_PCM_24_BIT_PACKED)
+  Processing frame size: 6 bytes
+  Pending config events: none
+  Output devices: 0x4 (AUDIO_DEVICE_OUT_WIRED_HEADSET)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=1137 disc=1 cold=1 nRdy=0 err=0 rate=1.00076 jitterMs(ave=-0.0170652 std=1.21702 min=-18.6068 max=8.11422) localSR(48000.9, 4.69626e-08) correctedJitterMs(ave=-0.0159068 std=0.516884 min=-18.8985 max=0.426719)
+  Timestamp corrected: no
+  Last write occurred (msecs): 51
+  Process time ms stats: ave=2.34776 std=0.643666 min=0.34474 max=12.2318
+  Hal write jitter ms stats: ave=-0.00589769 std=1.26204 min=-37.7943 max=8.10536
+  Threadloop write latency stats: ave=146.288 std=1.65658 min=93.637 max=267.678
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1920
+  Total writes: 1136
+  Delayed writes: 0
+  Blocked in write: yes
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=2000000000
+  AudioStreamOut: 0xb400007c1be0a810 flags 0x8 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+  Frames written: 2181120
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history (resolution: 1000.0 ms):
+       12-13 10:47:55.574: [  -66.3  -61.5  -56.9  -57.6  -54.9  -52.3  -52.3  -48.4  -47.1  -46.6
+       12-13 10:48:05.575:    -46.5  -48.2  -46.8  -47.3  -47.8  -47.7  -47.5  -47.6  -47.3  -47.0
+       12-13 10:48:15.576:    -47.8  -47.7  -47.3  -47.3  -47.5  -47.3  -47.9  -47.7  -47.7  -47.1
+       12-13 10:48:25.576:    -48.2  -47.3  -47.1  -47.2  -47.9  -46.9  -47.9  -48.0  -47.7  -48.8
+       12-13 10:48:35.574:    -47.6  -47.8  -48.0  -48.1
+      Signal power history (resolution: 50.0 ms):
+       12-13 10:48:30.474:    -49.0  -50.8  -44.9  -47.1  -47.9  -47.3  -47.2  -47.0  -46.4  -46.5
+       12-13 10:48:30.975:    -46.8  -46.4  -47.2  -46.1  -46.0  -45.1  -46.9  -47.1  -48.6  -48.3
+       12-13 10:48:31.476:    -48.8  -47.8  -47.2  -48.4  -48.9  -48.3  -48.2  -48.5  -48.2  -49.1
+       12-13 10:48:31.975:    -48.4  -49.4  -49.6  -50.6  -44.7  -50.1  -49.5  -48.3  -47.6  -48.4
+       12-13 10:48:32.476:    -45.2  -45.5  -47.0  -48.4  -48.6  -48.7  -48.6  -49.6  -48.7  -49.2
+       12-13 10:48:32.974:    -49.1  -49.3  -49.4  -44.7  -47.3  -48.0  -47.9  -47.5  -47.9  -48.0
+       12-13 10:48:33.474:    -46.5  -48.0  -47.9  -48.0  -48.7  -48.4  -48.3  -48.7  -49.0  -49.0
+       12-13 10:48:33.974:    -48.9  -49.0  -46.0  -45.8  -48.1  -48.3  -48.1  -47.8  -48.2  -44.4
+       12-13 10:48:34.477:    -47.7  -48.4  -48.4  -49.4  -49.3  -49.9  -49.5  -49.5  -50.2  -49.2
+       12-13 10:48:34.976:    -49.7  -50.4  -44.7  -50.4  -49.5  -49.2  -48.9  -48.8  -47.1  -48.8
+       12-13 10:48:35.474:    -49.3  -47.8  -48.7  -48.5  -47.9  -48.0  -48.7  -44.2  -47.9  -48.7
+       12-13 10:48:35.977:    -46.8  -49.4  -48.7  -49.1  -48.7  -48.4  -44.5  -46.4  -46.9  -47.8
+       12-13 10:48:36.474:    -48.6  -48.5  -48.5  -48.0  -48.0  -48.3  -49.6  -49.7  -49.0  -45.5
+       12-13 10:48:36.975:    -46.4  -46.9  -47.1  -47.5  -46.3  -47.4  -46.0  -49.0  -49.3  -49.5
+       12-13 10:48:37.475:    -49.2  -49.4  -47.8  -48.2  -48.4  -49.2  -49.7  -49.5  -45.8  -46.9
+       12-13 10:48:37.974:    -50.3  -49.9  -49.3  -49.2  -48.3  -44.3  -48.4  -48.7  -48.1  -47.8
+       12-13 10:48:38.474:    -47.7  -47.7  -47.7  -48.0  -44.6  -48.1  -47.5  -45.3  -46.9  -48.8
+       12-13 10:48:38.975:    -50.2  -49.4  -49.7  -50.4  -46.4  -49.0  -50.0  -49.4  -49.5  -49.6
+       12-13 10:48:39.475:    -49.3  -48.2  -48.1  -48.5  -50.5  -49.7  -47.3  -44.8  -47.3  -48.4
+
+    -41.5 -|
+    -42.5 -|
+    -43.5 -|
+    -44.5 -|  *                               *                  *                         *            *              *        *                                      *        *                      *
+    -45.5 -|              **                        **                              **                                                       *      *           *                  *
+    -46.5 -|       ***** *  *                         *                 *                                                 *      **           **  *              *                  *     *
+    -47.5 -|   ****     *    *   **               *               *****  **              *  *                 *  *  **  *          *   *        ** *      *                ****   *                   * *
+    -48.5 -|*                 ***  ****** *      * *   **** *          *   ****** **  *** *  **             ** *  **  *  *  * **    *** **  *        *     **         * ***    * *   *     *     ***
+    -49.5 -|                             * **   *          * ****                *             ***** **   **    *          * *            **          ****   ***   ***                 **    ****    *
+    -50.5 -| *                               * *                                                    *  * *                                                        *                   *  *  *       *
+    -51.5 -|
+    -52.5 -|
+    -53.5 -|
+    -54.5 -|
+           |_____________________________________________________________________________________________________________________________________________________________________________________________
+
+
+  Thread throttle time (msecs): 52
+  AudioMixer tracks: 56 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  1 Tracks of which 1 are active
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+             56    yes   21565/  10523     169      40 A  0x000 00000006 00000003 192000  3   1  0   -39     0     0     0          -39      false 00852000  30752   15392 A         0        0      false        false  226.57 t
+  2 Effect Chains
+    1 effects for session 169
+	In buffer    Out buffer                           Active tracks:
+	0x7d38c73000   0x7d38c99000 -> 0xb400007b6be0d040   1
+	Effect ID 27:
+		Session State Registered Internal Enabled Suspended:
+		00169   003   y          n        y       n
+		Descriptor:
+		- UUID: 08b8b058-0590-11e5-ac71-0025b32654a0
+		- TYPE: 08b8b058-0590-11e5-ac71-0025b32654a0
+		- apiVersion: 00000000
+		- flags: 00C00280 (conn. mode: insert, insert pref: any, volume mgmt: requires indication, device indication: requires updates, input mode: not set, output mode: not set, offloadable)
+		- name: Volume listener for Music
+		- implementor: Qualcomm Technologies Inc.
+		1 Clients:
+			  Pid Priority Ctrl Locked client server
+			 1618        0  yes    yes      0      0
+		Status Engine:
+		000    0xb400007b7be0bc00
+		- data: float
+		- Input configuration:
+			Buffer     Frames  Smp rate Channels Format
+			0x7d38c73000 01920   48000    00000003      5 (AUDIO_FORMAT_PCM_FLOAT)
+		- Output configuration:
+			Buffer     Frames  Smp rate Channels Format
+			0x7d38c99000 01920   48000    00000003      5 (AUDIO_FORMAT_PCM_FLOAT)
+		- HAL buffers:
+			In(0x7d38c73000) InConversion(nullptr) Out(0x7d38c99000 -> 0xb400007b6be0d040) OutConversion(nullptr)
+	Effect ID 27 HAL dump:
+    2 effects for session 0
+	In buffer                         Out buffer                           Active tracks:
+	0xb400007b6be0d040 -> 0x7d38b99000   0x7d38b99000 -> 0xb400007b6be0d040   0
+	Effect ID 11:
+		Session State Registered Internal Enabled Suspended:
+		00000   003   y          n        y       n
+		Descriptor:
+		- UUID: 5b8e36a5-144a-4c38-b1d7-0002a5d5c51b
+		- TYPE: f46b26a0-dddd-11db-8afd-0002a5d5c51b
+		- apiVersion: 00000000
+		- flags: 07460208 (conn. mode: insert, insert pref: first, volume mgmt: none, device indication: requires updates, input mode: not set, output mode: not set, hardware acceleration: tunneled, mode indication: required, offloadable)
+		- name: MiSound
+		- implementor: MiSound Audio Effect
+		3 Clients:
+			  Pid Priority Ctrl Locked client server
+			 1618        0  yes    yes      0      0
+			 6363        0  yes    yes      0      0
+			 4455        0  yes    yes      0      0
+		Status Engine:
+		000    0xb400007b7be08030
+		- data: float
+		- Input configuration:
+			Buffer     Frames  Smp rate Channels Format
+			0x7d38b99000 01920   48000    00000003      5 (AUDIO_FORMAT_PCM_FLOAT)
+		- Output configuration:
+			Buffer     Frames  Smp rate Channels Format
+			0x7d38b99000 01920   48000    00000003      5 (AUDIO_FORMAT_PCM_FLOAT)
+		- HAL buffers:
+			In(0xb400007b6be0d040 -> 0x7d38b99000) InConversion(nullptr) Out(0x7d38b99000 -> 0xb400007b6be0d040) OutConversion(nullptr)
+	Effect ID 11 HAL dump:
+	Effect ID 19:
+		Session State Registered Internal Enabled Suspended:
+		00000   000   y          n        n       n
+		Descriptor:
+		- UUID: 9d4921da-8225-4f29-aefa-39537a04bcaa
+		- TYPE: 46d279d9-9be7-453d-9d7c-ef937f675587
+		- apiVersion: 00000000
+		- flags: 00460288 (conn. mode: insert, insert pref: first, volume mgmt: requires indication, device indication: requires updates, input mode: not set, output mode: not set, hardware acceleration: tunneled, mode indication: required, offloadable)
+		- name: DAP_offload
+		- implementor: Dolby Laboratories
+		1 Clients:
+			  Pid Priority Ctrl Locked client server
+			 1618        0  yes    yes      0      0
+		Status Engine:
+		000    0xb400007b7be0cbd0
+		- data: float
+		- Input configuration:
+			Buffer     Frames  Smp rate Channels Format
+			0x7d38b99000 01920   48000    00000003      5 (AUDIO_FORMAT_PCM_FLOAT)
+		- Output configuration:
+			Buffer     Frames  Smp rate Channels Format
+			0x7d38b99000 01920   48000    00000003      5 (AUDIO_FORMAT_PCM_FLOAT)
+		- HAL buffers:
+			In(0xb400007b6be0d040 -> 0x7d38b99000) InConversion(nullptr) Out(0x7d38b99000 -> 0xb400007b6be0d040) OutConversion(nullptr)
+	Effect ID 19 HAL dump:
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-13 10:44:27.833 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   12-13 10:47:54.372 CFG_EVENT_CREATE_AUDIO_PATCH: old device 0x2 (AUDIO_DEVICE_OUT_SPEAKER) new device 0x4 (AUDIO_DEVICE_OUT_WIRED_HEADSET)
+   12-13 10:47:54.383 AT::add       (0xb400007c2be14580)          56     no   21565/  10523     169      40 A  0x000 00000006 00000003 192000  3   1  0  -inf     0     0     0          -39      false 00000000  30752       0 f         0        0      false        false       new
+
+Output thread 0xb400007d3831e5d0, name AudioOut_3D, tid 2537, type 0 (MIXER):
+  I/O handle: 61
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 960
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 3840 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices: 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 960
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=2000000000
+  AudioStreamOut: 0xb400007c1be0d5d0 flags 0 (AUDIO_OUTPUT_FLAG_NONE)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-13 10:44:27.867 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+
+Output thread 0xb400007d34fba5d0, name AudioOut_4D, tid 2554, type 0 (MIXER):
+  I/O handle: 77
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 960
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 3840 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices: 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 960
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=2000000000
+  AudioStreamOut: 0xb400007c1be0cb90 flags 0x80000000 (AUDIO_OUTPUT_FLAG_INCALL_MUSIC)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-13 10:44:27.884 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+Historical Thread Log 12-13 10:44:27.839 - 
+- Output thread 0xb400007afbe06010, name AudioOut_2D, tid 2515, type 1 (DIRECT):
+-   I/O handle: 45
+-   Standby: no
+-   Sample rate: 8000 Hz
+-   HAL frame count: 640
+-   HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+-   HAL buffer size: 2560 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 640
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Fast track availMask=0xfe
+-   Standby delay ns=2000000000
+-   AudioStreamOut: 0xb400007c1be0d6d0 flags 0x1 (AUDIO_OUTPUT_FLAG_DIRECT)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+- 
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+
+Historical Thread Log 12-13 10:44:27.845 - 
+- Output thread 0xb400007afbe06010, name AudioOut_35, tid 2521, type 4 (OFFLOAD):
+-   I/O handle: 53
+-   Standby: yes
+-   Sample rate: 8000 Hz
+-   HAL frame count: 32768
+-   HAL format: 0x1000000 (AUDIO_FORMAT_MP3)
+-   HAL buffer size: 32768 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x1000000 (AUDIO_FORMAT_MP3)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 32768
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Fast track availMask=0xfe
+-   Standby delay ns=3000000000
+-   AudioStreamOut: 0xb400007c1be0ea10 flags 0x20031 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_NON_BLOCKING|AUDIO_OUTPUT_FLAG_GAPLESS_OFFLOAD)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+- 
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+
+Historical Thread Log 12-13 10:44:27.873 - 
+- Output thread 0xb400007afbe06010, name AudioOut_45, tid 2552, type 1 (DIRECT):
+-   I/O handle: 69
+-   Standby: no
+-   Sample rate: 8000 Hz
+-   HAL frame count: 160
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 320 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 2 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 160
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Fast track availMask=0xfe
+-   Standby delay ns=2000000000
+-   AudioStreamOut: 0xb400007c1be0c710 flags 0x8001 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_VOIP_RX)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+- 
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+
+Historical Thread Log 12-13 10:44:27.891 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_E, tid 2567, type 3 (RECORD):
+-   I/O handle: 14
+-   Standby: yes
+-   Sample rate: 96000 Hz
+-   HAL frame count: 1920
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 7680 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4bcf0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.896 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_16, tid 2569, type 3 (RECORD):
+-   I/O handle: 22
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 960
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 3840 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4bac0 flags 0x2 (AUDIO_INPUT_FLAG_HW_HOTWORD)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.903 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_1E, tid 2578, type 3 (RECORD):
+-   I/O handle: 30
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 240
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 960 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4bcf0 flags 0x20000000 (AUDIO_INPUT_FLAG_VOIP_RECORD)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: yes
+-   Fast track available: yes
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.910 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_26, tid 2588, type 3 (RECORD):
+-   I/O handle: 38
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 96
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 384 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4b250 flags 0x1 (AUDIO_INPUT_FLAG_FAST)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: yes
+-   Fast track available: yes
+-   FastCapture command=COLD_IDLE readSequence=0 framesRead=0
+-               readErrors=0 sampleRate=0 frameCount=0
+-               measuredWarmup=0 ms, warmupCycles=0 period=nan ms
+-               silenced: false
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.915 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_2E, tid 2591, type 3 (RECORD):
+-   I/O handle: 46
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 960
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 7680 bytes
+-   Channel count: 4
+-   Channel mask: 0x8000000f (index mask, bits:0xf)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 8 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4bcf0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.918 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_36, tid 2593, type 3 (RECORD):
+-   I/O handle: 54
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 960
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 1920 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000010 (front)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 2 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4bac0 flags 0x20 (AUDIO_INPUT_FLAG_VOIP_TX)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.927 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_3E, tid 2607, type 3 (RECORD):
+-   I/O handle: 62
+-   Standby: no
+-   Sample rate: 192000 Hz
+-   HAL frame count: 3840
+-   HAL format: 0x4 (AUDIO_FORMAT_PCM_8_24_BIT)
+-   HAL buffer size: 61440 bytes
+-   Channel count: 4
+-   Channel mask: 0x8000000f (index mask, bits:0xf)
+-   Processing format: 0x4 (AUDIO_FORMAT_PCM_8_24_BIT)
+-   Processing frame size: 16 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4bcf0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.931 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_46, tid 2609, type 3 (RECORD):
+-   I/O handle: 70
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 768
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 3072 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4bac0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:44:27.944 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_4E, tid 2626, type 3 (RECORD):
+-   I/O handle: 78
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 1024
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 4096 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be4b700 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+Historical Thread Log 12-13 10:47:44.379 - 
+- Output thread 0xb400007afbe06010, name AudioOut_55, tid 22800, type 1 (DIRECT):
+-   I/O handle: 85
+-   Standby: yes
+-   Sample rate: 8000 Hz
+-   HAL frame count: 160
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 320 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 2 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1 disc=0 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Threadloop write latency stats: ave=-0.158021 min=-0.158021 max=-0.158021
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 160
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Fast track availMask=0xfe
+-   Standby delay ns=3000000000
+-   AudioStreamOut: 0xb400007c1be133d0 flags 0x8001 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_VOIP_RX)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+- 
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+
+Historical Thread Log 12-13 10:47:44.387 - 
+- Output thread 0xb400007afbe0a820, name AudioOut_5D, tid 22802, type 1 (DIRECT):
+-   I/O handle: 93
+-   Standby: yes
+-   Sample rate: 8000 Hz
+-   HAL frame count: 640
+-   HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+-   HAL buffer size: 2560 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1 disc=0 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Threadloop write latency stats: ave=-1.76724 min=-1.76724 max=-1.76724
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 640
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Fast track availMask=0xfe
+-   Standby delay ns=3000000000
+-   AudioStreamOut: 0xb400007c1be13810 flags 0x1 (AUDIO_OUTPUT_FLAG_DIRECT)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+- 
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+
+Historical Thread Log 12-13 10:47:44.392 - 
+- Output thread 0xb400007afbe0f030, name AudioOut_65, tid 22804, type 4 (OFFLOAD):
+-   I/O handle: 101
+-   Standby: yes
+-   Sample rate: 8000 Hz
+-   HAL frame count: 32768
+-   HAL format: 0x1000000 (AUDIO_FORMAT_MP3)
+-   HAL buffer size: 32768 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x1000000 (AUDIO_FORMAT_MP3)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=1 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 32768
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Fast track availMask=0xfe
+-   Standby delay ns=3000000000
+-   AudioStreamOut: 0xb400007c1be1e9d0 flags 0x20031 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_NON_BLOCKING|AUDIO_OUTPUT_FLAG_GAPLESS_OFFLOAD)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+- 
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+
+Historical Thread Log 12-13 10:47:44.486 - 
+- Input thread 0xb400007d389a99e8, name AudioIn_56, tid 22808, type 3 (RECORD):
+-   I/O handle: 86
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 960
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 3840 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xb400007b8be53a40 flags 0x2 (AUDIO_INPUT_FLAG_HW_HOTWORD)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+-                                                          Active     Id Client(pid/uid) Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+
+
+ ## BEGIN setParameters dump 
+
+  Rejected setParameters:
+
+  App setParameters:
+    12-13 10:44:43.376 UID 10222, 3 KVP received: vsid=297816064;call_state=1;call_type=UNKNOWN
+    12-13 10:44:43.421 UID 10222, 3 KVP received: vsid=299651072;call_state=1;call_type=UNKNOWN
+    12-13 10:44:43.446 UID 10222, 3 KVP received: vsid=297816064;call_state=1;call_type=UNKNOWN
+    12-13 10:44:43.456 UID 10222, 3 KVP received: vsid=299651072;call_state=1;call_type=UNKNOWN
+    12-13 10:44:43.460 UID 10222, 3 KVP received: vsid=297816064;call_state=1;call_type=UNKNOWN
+    12-13 10:44:43.529 UID 10222, 3 KVP received: vsid=299651072;call_state=1;call_type=UNKNOWN
+
+  System setParameters:
+    12-13 10:44:38.322 UID  1000, 1 KVP received: audio_volume_stream_voice_call_device_bt_sco=8
+    12-13 10:44:38.326 UID  1000, 1 KVP received: audio_volume_stream_voice_call_device_bt_sco_hs=8
+    12-13 10:44:38.327 UID  1000, 1 KVP received: audio_volume_stream_voice_call_device_bt_a2dp=11
+    12-13 10:44:38.328 UID  1000, 1 KVP received: audio_volume_stream_voice_call_device_line=6
+    12-13 10:44:38.329 UID  1000, 1 KVP received: audio_volume_stream_voice_call_device_0x40000000=8
+    12-13 10:44:38.347 UID  1000, 1 KVP received: audio_volume_stream_music_device_earpiece=12
+    12-13 10:44:38.349 UID  1000, 1 KVP received: audio_volume_stream_music_device_speaker=10
+    12-13 10:44:38.355 UID  1000, 1 KVP received: audio_volume_stream_music_device_headset=5
+    12-13 10:44:38.356 UID  1000, 1 KVP received: audio_volume_stream_music_device_headphone=8
+    12-13 10:44:38.358 UID  1000, 1 KVP received: audio_volume_stream_music_device_bt_sco=14
+    12-13 10:44:38.359 UID  1000, 1 KVP received: audio_volume_stream_music_device_bt_a2dp=10
+    12-13 10:44:38.367 UID  1000, 1 KVP received: audio_volume_stream_music_device_remote_submix=11
+    12-13 10:44:38.368 UID  1000, 1 KVP received: audio_volume_stream_music_device_line=6
+    12-13 10:44:38.372 UID  1000, 1 KVP received: audio_volume_stream_music_device_proxy=0
+    12-13 10:44:38.373 UID  1000, 1 KVP received: audio_volume_stream_music_device_usb_headset=7
+    12-13 10:44:38.374 UID  1000, 1 KVP received: audio_volume_stream_music_device_ble_headset=10
+    12-13 10:44:38.379 UID  1000, 1 KVP received: audio_volume_stream_music_device_0x40000000=10
+    12-13 10:44:38.489 UID  1000, 1 KVP received: audio_volume_stream_music_device_bt_a2dp=10
+    12-13 10:44:38.498 UID  1000, 1 KVP received: hifi_volume=0
+    12-13 10:44:38.511 UID  1000, 1 KVP received: audio_volume_stream_music_device_earpiece=12
+    12-13 10:44:38.513 UID  1000, 1 KVP received: power_connected=false
+    12-13 10:44:38.513 UID  1000, 1 KVP received: audio_volume_stream_music_device_speaker=10
+    12-13 10:44:38.516 UID  1000, 1 KVP received: audio_volume_stream_music_device_headset=5
+    12-13 10:44:38.521 UID  1000, 1 KVP received: audio_volume_stream_music_device_headphone=8
+    12-13 10:44:38.534 UID  1000, 1 KVP received: audio_volume_stream_music_device_bt_sco=14
+    12-13 10:44:38.539 UID  1000, 1 KVP received: audio_volume_stream_music_device_bt_a2dp=10
+    12-13 10:44:38.541 UID  1000, 1 KVP received: audio_volume_stream_music_device_remote_submix=11
+    12-13 10:44:38.543 UID  1000, 1 KVP received: audio_volume_stream_music_device_line=6
+    12-13 10:44:38.544 UID  1000, 1 KVP received: audio_volume_stream_music_device_proxy=0
+    12-13 10:44:38.546 UID  1000, 1 KVP received: audio_volume_stream_music_device_usb_headset=7
+    12-13 10:44:38.547 UID  1000, 1 KVP received: audio_volume_stream_music_device_ble_headset=10
+    12-13 10:44:38.548 UID  1000, 1 KVP received: audio_volume_stream_music_device_0x40000000=10
+    12-13 10:44:38.734 UID  1000, 2 KVP received: foregroundUid=1000;bluetoothlowlatencystatus=false
+    12-13 10:44:38.841 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:44:39.193 UID  1000, 1 KVP received: mRingerMode=2
+    12-13 10:44:23.129 UID  1000, 1 KVP received: hifi_volume=0
+    12-13 10:44:56.121 UID  1000, 2 KVP received: foregroundUid=10540;bluetoothlowlatencystatus=false
+    12-13 10:44:56.223 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:44:57.305 UID  1000, 1 KVP received: audiocloudctrl_add_kara_app_name_list=com.zhiliaoapp.musically com.ss.android.ugc.trill rtc.vertcdemo.android com.bytedance.watchcat
+    12-13 10:44:57.419 UID  1000, 1 KVP received: audiocloudctrl_add_record_unsilence_app_name_list=com.ss.android.lark.kami com.ss.android.lark
+    12-13 10:45:11.820 UID  1000, 2 KVP received: foregroundUid=10420;bluetoothlowlatencystatus=false
+    12-13 10:45:11.924 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:45:27.271 UID  1000, 2 KVP received: foregroundUid=10540;bluetoothlowlatencystatus=false
+    12-13 10:45:27.373 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:45:34.400 UID  1000, 2 KVP received: foregroundUid=10325;bluetoothlowlatencystatus=false
+    12-13 10:45:34.511 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:13.364 UID  1000, 2 KVP received: foregroundUid=10100;bluetoothlowlatencystatus=false
+    12-13 10:46:13.483 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:24.328 UID  1000, 2 KVP received: foregroundUid=10159;bluetoothlowlatencystatus=false
+    12-13 10:46:24.434 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:25.268 UID  1000, 2 KVP received: foregroundUid=10325;bluetoothlowlatencystatus=false
+    12-13 10:46:25.370 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:28.259 UID  1000, 2 KVP received: foregroundUid=10540;bluetoothlowlatencystatus=false
+    12-13 10:46:28.362 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:28.768 UID  1000, 2 KVP received: foregroundUid=10159;bluetoothlowlatencystatus=false
+    12-13 10:46:28.878 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:30.225 UID  1000, 2 KVP received: foregroundUid=10100;bluetoothlowlatencystatus=false
+    12-13 10:46:30.328 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:37.055 UID  1000, 1 KVP received: power_connected=true
+    12-13 10:46:48.527 UID  1000, 2 KVP received: foregroundUid=10540;bluetoothlowlatencystatus=false
+    12-13 10:46:48.628 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:48.880 UID  1000, 2 KVP received: foregroundUid=10159;bluetoothlowlatencystatus=false
+    12-13 10:46:48.988 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:46:50.148 UID  1000, 2 KVP received: foregroundUid=10540;bluetoothlowlatencystatus=false
+    12-13 10:46:50.253 UID  1000, 1 KVP received: gamebooster=false
+    12-13 10:47:44.588 UID  1000, 1 KVP received: audio_volume_stream_music_device_earpiece=12
+    12-13 10:47:44.590 UID  1000, 1 KVP received: audio_volume_stream_music_device_speaker=10
+    12-13 10:47:44.592 UID  1000, 1 KVP received: audio_volume_stream_music_device_headset=5
+    12-13 10:47:44.594 UID  1000, 1 KVP received: audio_volume_stream_music_device_headphone=8
+    12-13 10:47:44.596 UID  1000, 1 KVP received: audio_volume_stream_music_device_bt_sco=14
+    12-13 10:47:44.597 UID  1000, 1 KVP received: audio_volume_stream_music_device_bt_a2dp=10
+    12-13 10:47:44.600 UID  1000, 1 KVP received: audio_volume_stream_music_device_remote_submix=11
+    12-13 10:47:44.601 UID  1000, 1 KVP received: audio_volume_stream_music_device_line=6
+    12-13 10:47:44.603 UID  1000, 1 KVP received: audio_volume_stream_music_device_proxy=0
+    12-13 10:47:44.605 UID  1000, 1 KVP received: audio_volume_stream_music_device_usb_headset=7
+    12-13 10:47:44.607 UID  1000, 1 KVP received: audio_volume_stream_music_device_ble_headset=10
+    12-13 10:47:44.608 UID  1000, 1 KVP received: audio_volume_stream_music_device_ble_headset=10
+    12-13 10:47:44.610 UID  1000, 1 KVP received: audio_volume_stream_music_device_0x40000000=10
+    12-13 10:47:48.675 UID  1000, 2 KVP received: foregroundUid=10523;bluetoothlowlatencystatus=false
+    12-13 10:47:48.779 UID  1000, 1 KVP received: gamebooster=false
+
+ ## BEGIN misc af dump 
+
+Patches:
+  Patch 12: No software bridge (thread 0x0 => thread 0x0) thread 0xb400007d38b58fe8 num sinks (1) first device type 00000002
+  Patch 20: No software bridge (thread 0x0 => thread 0x0) thread 0xb400007d38a62fe8 num sinks (1) first device type 00000002
+  Patch 28: No software bridge (thread 0x0 => thread 0x0) thread 0xb400007d388e3fe8 num sinks (1) first device type 00000002
+  Patch 44: No software bridge (thread 0x0 => thread 0x0) thread 0xb400007d38362fe8 num sinks (1) first device type 00010000
+  Patch 52: No software bridge (thread 0x0 => thread 0x0) thread 0xb400007d34ffefe8 num sinks (1) first device type 00010000
+  Patch 60: No software bridge (thread 0x0 => thread 0x0) thread 0xb400007d3866afe8 num sinks (1) first device type 00000004
+
+Device Effects:
+
+Sound Dose:
+CSD is disabled
+ ## BEGIN AudioScheduler dump 
